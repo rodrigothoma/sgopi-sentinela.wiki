@@ -8,4 +8,4 @@ O material engloba o mapeamento completo dos casos de uso, regras de negócio e 
 
 ### 📄 Acesso ao Documento Completo
 
-📥 **[Visualizar / Baixar Documentação Completa em PDF](docs/Sistema-de-Gestao-de-Ocorrencias-Policiais-Integradas.pdf)**
+📥 **[Visualizar / Baixar Documentação Completa em PDF](https://github.com/rodrigothoma/sgopi-sentinela/blob/dev/Sistema%20de%20Gest%C3%A3o%20de%20Ocorr%C3%AAncias%20Policiais%20Integradas.pdf)**
