@@ -19,9 +19,9 @@ A solução contempla desde o registro inicial de ocorrências e despacho de via
 | Seção | Descrição |
 | :--- | :--- |
 | [📋 Requisitos do Sistema](Requisitos-do-Sistema) | Especificação detalhada dos Requisitos Funcionais (RF01 a RF10) e Não Funcionais (RNF01 a RNF05). |
-| [🏛️ Arquitetura & Padrões](Arquitetura-e-Padroes) | Detalhamento da Arquitetura Hexagonal (*Ports & Adapters*), módulos e integrações externas. |
+| [🏛️ Arquitetura](Arquitetura) | Detalhamento da Arquitetura Hexagonal (*Ports & Adapters*), módulos e integrações externas. |
 | [📊 Modelagem UML](Modelagem-UML) | Diagramas de Casos de Uso, Atividades, Sequência, Classes de Domínio e Implantação. |
-| [🎯 Planejamento do MVP & Marcos](Planejamento-MVP) | Estratégia de priorização de requisitos. |
+| [🎯 Planejamento do MVP](Planejamento-MVP) | Estratégia de priorização de requisitos. |
 | [🛠️ Guia de Instalação & Setup](Guia-de-Instalacao) | Instruções para configuração do ambiente local, dependências, variáveis de ambiente e execução. |
 | [🤝 Guia de Contribuição & Git Flow](Guia-de-Contribuicao) | Padrões de branch, convenções de commits (*Conventional Commits*) e fluxo de Pull Requests. |
 
