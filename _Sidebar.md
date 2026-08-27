@@ -11,7 +11,7 @@
 ---
 
 ### 🏛️ Arquitetura & Modelagem
-* [📐 **Arquitetura Hexagonal**](Arquitetura-e-Padroes)
+* [📐 **Arquitetura Hexagonal**](Arquitetura)
 * [📊 **Modelagem & Diagramas UML**](Modelagem-UML)
 
 ---
