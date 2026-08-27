@@ -26,7 +26,7 @@ Para assegurar a integridade do código e a rastreabilidade exigida nas avaliaç
 
 ---
 
-## 4. Convenção de Mensagens de Commit
+## 2. Convenção de Mensagens de Commit
 
 Utilizamos o padrão **Conventional Commits** para padronizar o histórico do Git e facilitar a geração automática de changelogs.
 
@@ -52,7 +52,7 @@ Utilizamos o padrão **Conventional Commits** para padronizar o histórico do Gi
 
 ---
 
-## 5. Fluxo de Trabalho Passo a Passo
+## 3. Fluxo de Trabalho Passo a Passo
 
 ### 1️⃣ Atualizar o repositório local
 Sempre sincronize a branch de integração antes de criar uma nova ramificação:
@@ -94,7 +94,7 @@ Abra o PR da sua branch apontando **obrigatoriamente para a base `dev`**.
 
 ---
 
-## 6. Diretrizes de Pull Request (PR)
+## 4. Diretrizes de Pull Request (PR)
 
 ### 📋 Template de Descrição do Pull Request:
 ```markdown
@@ -121,7 +121,7 @@ Explique de forma concisa o que foi desenvolvido ou corrigido.
 
 ---
 
-## 7. Boas Práticas na Arquitetura Hexagonal
+## 5. Boas Práticas na Arquitetura Hexagonal
 
 1. **Camada de Domínio (`domain`):**
    * Não deve importar nenhuma biblioteca de persistência, controller HTTP ou framework.
@@ -135,7 +135,7 @@ Explique de forma concisa o que foi desenvolvido ou corrigido.
 
 ---
 
-## 8. Critérios de Aceitação & Definição de Pronto (DoD)
+## 6. Critérios de Aceitação & Definição de Pronto (DoD)
 
 Uma tarefa ou requisito só é considerado **Pronto (*Done*)** quando:
 1. ✅ O código correspondente estiver implementado conforme o Caso de Uso documentado.
