@@ -2,7 +2,7 @@
 
 Seja bem-vindo à documentação técnica e de engenharia do **SGOPI Sentinela** (*Sistema de Gestão de Ocorrências Policiais Integradas*).
 
-Este projeto está sendo desenvolvido no âmbito das disciplinas de **Resolução de Problemas IV (AL0343)** e **Análise e Projeto de Software (AL0332)** do curso de **Engenharia de Software** da **Universidade Federal do Pampa (Unipampa - Campus Alegrete)**.
+Este projeto foi originalmente concebido e modelado na disciplina de **Análise e Projeto de Software (AL0332)** e atualmente tem seu projeto refatorado, arquitetura e implementação desenvolvidos na disciplina de **Resolução de Problemas IV (AL0343)** do curso de **Engenharia de Software** da **Universidade Federal do Pampa (Unipampa - Campus Alegrete)**.
 
 ---
 
