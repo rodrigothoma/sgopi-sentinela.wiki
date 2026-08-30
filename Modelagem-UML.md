@@ -219,7 +219,7 @@ Esta seção reúne a modelagem visual refatorada do **SGOPI Sentinela**, cobrin
 
 O Diagrama de Casos de Uso consolida todos os atores do ecossistema policial e suas interações com as funcionalidades do sistema:
 
-![Diagrama de Casos de Uso](images/Diagrama%20de%20Casos%20de%20Uso.png)
+![Diagrama de Casos de Uso](images/diagrama-casos-de-uso.png)
 
 ---
 
@@ -227,7 +227,7 @@ O Diagrama de Casos de Uso consolida todos os atores do ecossistema policial e s
 
 O Diagrama de Pacotes formaliza a separação estrita da Arquitetura Hexagonal em **Core (Domínio e Aplicação)**, **Ports (Entrada e Saída)** e **Adapters (Inbound e Outbound)**:
 
-![Diagrama de Pacotes - Arquitetura Hexagonal](images/Diagrama%20de%20Pacotes%20-%20Arquitetura%20Hexagonal.png)
+![Diagrama de Pacotes - Arquitetura Hexagonal](images/diagrama-pacotes-arquitetura-hexagonal.png)
 
 ---
 
@@ -238,12 +238,12 @@ Conforme as diretrizes de projeto de software, foram elaboradas duas visões com
 #### 5.3.1 Diagrama de Componentes (Versão Executável)
 Representa a visão de empacotamento, implantação de arquivos, bibliotecas e contêineres necessários para compilar e executar o software:
 
-![Diagrama de Componentes - Versão Executável](images/Versão%20Executável%20SGOPI.png)
+![Diagrama de Componentes - Versão Executável](images/diagrama-componentes-versao-executavel.png)
 
 #### 5.3.2 Diagrama de Componentes (Módulos Lógicos na Arquitetura Hexagonal)
 Estruturado dentro do diagrama de pacotes, reflete os módulos lógicos do software, as portas de acoplamento (*ports*) e seus respectivos adaptadores (*adapters*):
 
-![Diagrama de Componentes - Módulos Executáveis Hexagonal](images/Versão%20Executável%20SGOPI%20%28Arq.%20Hexagonal%29.png)
+![Diagrama de Componentes - Módulos Executáveis Hexagonal](images/diagrama-componentes-modulos-hexagonal.png)
 
 ---
 
@@ -251,7 +251,7 @@ Estruturado dentro do diagrama de pacotes, reflete os módulos lógicos do softw
 
 O Diagrama de Classes de Domínio detalha o modelo conceitual orientado a objetos com suas entidades, atributos, relacionamentos, enumerações e multiplicidades:
 
-![Diagrama de Classes de Domínio](images/Diagrama%20de%20Classes%20de%20Domínio.png)
+![Diagrama de Classes de Domínio](images/diagrama-classes-dominio.png)
 
 ---
 
@@ -259,7 +259,7 @@ O Diagrama de Classes de Domínio detalha o modelo conceitual orientado a objeto
 
 Apresenta a distribuição física e lógica dos nós de processamento, servidores de aplicação, banco de dados, mensageria e terminais de usuários:
 
-![Diagrama de Implantação](images/Sistema%20de%20Gestão%20de%20Ocorrências%20Policiais%20Integradas%20-%20Arquitetura%20Hexagonal.png)
+![Diagrama de Implantação](images/diagrama-implantacao-arquitetura-hexagonal.png)
 
 ---
 
@@ -304,7 +304,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção II — Formato de Arquivo Inválido:** O sistema rejeita arquivos não suportados (ex: `.exe`, `.bat` ou corrompidos) e solicita novo arquivo em formato aceito (`.pdf`, `.jpg`, `.png`).
 
 #### Diagrama de Sequência — UC01
-![Diagrama de Sequência UC01](images/sequencia/Registrar%20Ocorrência%20Policial%20sq1.png)
+![Diagrama de Sequência UC01](images/sequencia/sq01-registrar-ocorrencia-policial.png)
 
 ---
 
@@ -346,7 +346,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção II — Nenhuma Viatura Disponível:** O sistema notifica o Operador da Central e mantém a ocorrência na fila de prioridade máxima.
 
 #### Diagrama de Sequência — UC02
-![Diagrama de Sequência UC02](images/sequencia/Despachar%20Viatura%20Tática%20sq2.png)
+![Diagrama de Sequência UC02](images/sequencia/sq02-despachar-viatura-tatica.png)
 
 ---
 
@@ -382,7 +382,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção I — Lacre Já Cadastrado:** O sistema valida a unicidade do lacre e rejeita números duplicados na base.
 
 #### Diagrama de Sequência — UC03
-![Diagrama de Sequência UC03](images/sequencia/Lavrar%20Auto%20de%20Apreensão%20sq3.png)
+![Diagrama de Sequência UC03](images/sequencia/sq03-lavrar-auto-de-apreensao.png)
 
 ---
 
@@ -419,7 +419,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção I — Tentativa de Validação por Perfil Não Autorizado:** O sistema bloqueia a ação, emite alerta de segurança (RNF02) e registra a tentativa no log de auditoria.
 
 #### Diagrama de Sequência — UC04
-![Diagrama de Sequência UC04](images/sequencia/Validar%20Ocorrência%20sq4.png)
+![Diagrama de Sequência UC04](images/sequencia/sq04-validar-ocorrencia.png)
 
 ---
 
@@ -453,7 +453,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção I — Falha no Servidor de Mapas (RNF04):** O sistema exibe os dados em formato de relatório analítico tabular com endereços e bairros.
 
 #### Diagrama de Sequência — UC05
-![Diagrama de Sequência UC05](images/sequencia/Monitorar%20Manchas%20Criminais%20e%20Alertas%20sq5.png)
+![Diagrama de Sequência UC05](images/sequencia/sq05-monitorar-manchas-criminais-alertas.png)
 
 ---
 
@@ -488,7 +488,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção I — Ocorrência Já Vinculada:** O sistema alerta o usuário que a ocorrência já pertence a outro inquérito e permite vincular apenas como referência documental/cruzada.
 
 #### Diagrama de Sequência — UC06
-![Diagrama de Sequência UC06](images/sequencia/Vincular%20Ocorrências%20a%20Inquéritos%20sq6.png)
+![Diagrama de Sequência UC06](images/sequencia/sq06-vincular-ocorrencias-inqueritos.png)
 
 ---
 
@@ -522,7 +522,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção I — Assinatura Digital Inválida:** O sistema rejeita o arquivo e emite erro indicando falha na validação do certificado.
 
 #### Diagrama de Sequência — UC07
-![Diagrama de Sequência UC07](images/sequencia/Manter%20Laudos%20Periciais%20sq7.png)
+![Diagrama de Sequência UC07](images/sequencia/sq07-manter-laudos-periciais.png)
 
 ---
 
@@ -557,7 +557,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção II — Documento com Status Inválido/Adulterado:** O sistema alerta sobre a inconsistência e grava registro de auditoria com prioridade de suspeita de fraude.
 
 #### Diagrama de Sequência — UC08
-![Diagrama de Sequência UC08](images/sequencia/Autenticar%20Documento%20Policial%20sq8.png)
+![Diagrama de Sequência UC08](images/sequencia/sq08-autenticar-documento-policial.png)
 
 ---
 
@@ -593,7 +593,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção I — Descumprimento Detectado:** O sistema identifica violação de perímetro ou reincidência e gera notificação prioritária para a Central de Despacho.
 
 #### Diagrama de Sequência — UC09
-![Diagrama de Sequência UC09](images/sequencia/Manter%20Medidas%20Protetivas%20sq9.png)
+![Diagrama de Sequência UC09](images/sequencia/sq09-manter-medidas-protetivas.png)
 
 ---
 
@@ -631,7 +631,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário de Exceção II — Falha de Conexão na Entrega:** O sistema registra a mensagem localmente, define o status da entrega como `Pendente` e agenda retentativas automáticas via mensageria assíncrona (RNF04).
 
 #### Diagrama de Sequência — UC10
-![Diagrama de Sequência UC10](images/sequencia/Comunicações%20Interagências%20sq10.png)
+![Diagrama de Sequência UC10](images/sequencia/sq10-comunicacoes-interagencias.png)
 
 ---
 
@@ -668,7 +668,7 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 * **Cenário Alternativo I — Encaminhamento Imediato para Reforço Policial:** O Supervisor aciona diretamente o módulo de despacho (UC02) a partir da tela de alerta para direcionar viaturas para a zona crítica.
 
 #### Diagrama de Sequência — UC11
-![Diagrama de Sequência UC11](images/sequencia/Emitir%20Alerta%20de%20Criticidade%20sq11.png)
+![Diagrama de Sequência UC11](images/sequencia/sq11-emitir-alerta-criticidade.png)
 
 ---
 

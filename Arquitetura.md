@@ -20,7 +20,7 @@ O **SGOPI Sentinela** adota o padrão arquitetural **Hexagonal (*Ports and Adapt
 
 O Diagrama de Pacotes abaixo formaliza a organização estrutural do código-fonte em camadas concêntricas:
 
-![Diagrama de Pacotes](images/Diagrama%20de%20Pacotes%20-%20Arquitetura%20Hexagonal.png)
+![Diagrama de Pacotes](images/diagrama-pacotes-arquitetura-hexagonal.png)
 
 ---
 
@@ -50,12 +50,12 @@ O Diagrama de Pacotes abaixo formaliza a organização estrutural do código-fon
 ### 5.1. Versão Executável (Build & Deploy)
 Estrutura de empacotamento, bibliotecas, contêineres e artefatos de compilação necessários para execução:
 
-![Diagrama de Componentes - Versão Executável](images/Versão%20Executável%20SGOPI.png)
+![Diagrama de Componentes - Versão Executável](images/diagrama-componentes-versao-executavel.png)
 
 ### 5.2. Módulos Lógicos (Arquitetura Hexagonal)
 Estruturado dentro do diagrama de pacotes, refletindo os componentes de software e suas interfaces de portas e adaptadores:
 
-![Diagrama de Componentes - Módulos Hexagonal](images/Versão%20Executável%20SGOPI%20%28Arq.%20Hexagonal%29.png)
+![Diagrama de Componentes - Módulos Hexagonal](images/diagrama-componentes-modulos-hexagonal.png)
 
 ---
 
@@ -63,4 +63,4 @@ Estruturado dentro do diagrama de pacotes, refletindo os componentes de software
 
 Mapeamento da distribuição de servidores, nós de mensageria, banco de dados e dispositivos clientes:
 
-![Diagrama de Implantação](images/Sistema%20de%20Gestão%20de%20Ocorrências%20Policiais%20Integradas%20-%20Arquitetura%20Hexagonal.png)
+![Diagrama de Implantação](images/diagrama-implantacao-arquitetura-hexagonal.png)
