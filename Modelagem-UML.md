@@ -1,6 +1,6 @@
 # 📊 Modelagem UML & Especificação de Casos de Uso — SGOPI Sentinela
 
-Esta seção reúne o projeto refatorado de engenharia de software e a modelagem visual orientada a objetos do **Sistema de Gestão de Ocorrências Policiais Integradas (SGOPI Sentinela)**.
+Esta seção reúne o projeto de engenharia de software e a modelagem visual orientada a objetos do **Sistema de Gestão de Ocorrências Policiais Integradas (SGOPI Sentinela)**.
 
 ---
 ## 🧭 Sumário
@@ -17,7 +17,7 @@ Esta seção reúne o projeto refatorado de engenharia de software e a modelagem
 4. [Arquitetura e Padrões de Projeto (Arquitetura Hexagonal)](#4-arquitetura-e-padrões-de-projeto)
    - [4.1 Justificativa Arquitetural e Atendimento aos RNFs](#41-justificativa-do-padrão-arquitetural-escolhido)
    - [4.2 Divisão em Camadas (Core, Ports & Adapters)](#42-divisão-em-camadas-e-módulos)
-5. [Projeto Refatorado do Software (Modelagem Estrutural & Comportamental)](#5-projeto-refatorado-do-software)
+5. [Projeto do Software (Modelagem Estrutural & Comportamental)](#5-projeto-do-software)
    - [5.1 Diagrama de Casos de Uso Geral](#51-diagrama-de-casos-de-uso)
    - [5.2 Diagrama de Pacotes (Arquitetura Hexagonal)](#52-diagrama-de-pacotes)
    - [5.3 Diagramas de Componentes](#53-diagramas-de-componentes)
@@ -25,7 +25,7 @@ Esta seção reúne o projeto refatorado de engenharia de software e a modelagem
      - [5.3.2 Diagrama de Componentes (Módulos Lógicos na Arq. Hexagonal)](#532-diagrama-de-componentes-módulos-lógicos-na-arquitetura-hexagonal)
    - [5.4 Diagrama de Classes de Domínio](#54-diagrama-de-classes-de-domínio)
    - [5.5 Diagrama de Implantação e Topologia](#55-diagrama-de-implantação-e-topologia)
-6. [Especificação Detalhada dos Casos de Uso & Diagramas de Sequência Refatorados](#6-especificação-detalhada-dos-casos-de-uso--diagramas-de-sequência-refatorados)
+6. [Especificação Detalhada dos Casos de Uso & Diagramas de Sequência](#6-especificação-detalhada-dos-casos-de-uso--diagramas-de-sequência)
    - [UC01 — Registrar Ocorrência Policial](#uc01--registrar-ocorrência-policial-rf01)
    - [UC02 — Despachar Viatura Tática](#uc02--despachar-viatura-tática-rf02)
    - [UC03 — Lavrar Auto de Apreensão](#uc03--lavrar-auto-de-apreensão-rf03)
@@ -209,9 +209,9 @@ O padrão adotado é a **Arquitetura Hexagonal (*Ports & Adapters*)**. Essa esco
 
 ---
 
-## 5. Projeto Refatorado do Software
+## 5. Projeto do Software
 
-Esta seção reúne a modelagem visual refatorada do **SGOPI Sentinela**, cobrindo a visão de casos de uso, arquitetura lógica, artefatos executáveis, classes de domínio e topologia física de implantação.
+Esta seção reúne a modelagem visual do **SGOPI Sentinela**, cobrindo a visão de casos de uso, arquitetura lógica, artefatos executáveis, classes de domínio e topologia física de implantação.
 
 ---
 
@@ -263,10 +263,10 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 
 ---
 
-## 6. Especificação Detalhada dos Casos de Uso & Diagramas de Sequência Refatorados
+## 6. Especificação Detalhada dos Casos de Uso & Diagramas de Sequência
 
 > [!NOTE]
-> Em conformidade com o projeto refatorado de software, os fluxos comportamentais são especificados de forma canônica por meio da **tabela de caso de uso (Cenário Principal, Alternativos e Exceções)** acompanhada diretamente pelo seu respectivo **Diagrama de Sequência UML Refatorado**, conferindo máximo rigor e clareza na troca de mensagens entre atores, adaptadores e entidades.
+> Em conformidade com o projeto de software, os fluxos comportamentais são especificados de forma canônica por meio da **tabela de caso de uso (Cenário Principal, Alternativos e Exceções)** acompanhada diretamente pelo seu respectivo **Diagrama de Sequência UML**, conferindo máximo rigor e clareza na troca de mensagens entre atores, adaptadores e entidades.
 
 ---
 
@@ -698,13 +698,3 @@ Apresenta a distribuição física e lógica dos nós de processamento, servidor
 
 #### Cenários Alternativos e de Exceção
 * **Cenário de Exceção I — Falha no Serviço de Notificações:** O sistema detecta falha interna, registra o erro no log e agenda retentativa automática no próximo ciclo (1 hora).
-
----
-
-## 7. Conclusão e Próximos Passos
-
-A refatoração da documentação e da modelagem visual do **SGOPI Sentinela** consolida:
-1. A transição definitiva do modelo estático monolítico para uma **Arquitetura Hexagonal (*Ports & Adapters*)**, plenamente alinhada aos requisitos não funcionais de desempenho em tempo real, segurança e resiliência;
-2. A formalização rigorosa da **Matriz de Priorização MoSCoW** e do **Plano de MVP Técnico**, assegurando entregas iterativas viáveis e de alto valor de engenharia;
-3. A integração de **11 Diagramas de Sequência UML Refatorados**, substituindo diagramas de atividade legados por especificações dinâmicas de troca de mensagens entre componentes e atores;
-4. Dupla perspectiva de componentes (**Versão Executável / Build** e **Módulos Lógicos Hexagonais**), viabilizando tanto a correta compilação e deploy quanto a manutenção modular do código-fonte.
