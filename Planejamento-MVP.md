@@ -54,10 +54,11 @@ O MVP tem como foco principal validar o fluxo de dados do SGOPI Sentinela, desde
 
 Para garantir uma entrega iterativa e alinhada às expectativas da Engenharia de Software, os requisitos foram categorizados em:
 
-* **Must Have (Essencial / MVP):** Requisitos sem os quais o sistema não possui viabilidade funcional de ponta a ponta.
-* **Should Have (Importante):** Funcionalidades de alto valor para inteligência e extensão do domínio policial.
-* **Could Have (Desejável):** Módulos especializados e canais públicos que agregam valor sem bloquear o fluxo principal.
-* **Won't Have (Neste ciclo):** Requisitos complexos deixados como opcionais ou para a fase final de polimento.
+* **Must Have (Essencial / MVP):** Requisitos indispensáveis para o funcionamento ponta a ponta da primeira versão do sistema.
+* **Should Have (Importante):** Funcionalidades de alto valor que não fazem parte do atual MVP, mas possuem prioridade para as próximas iterações.
+* **Could Have (Desejável):** Funcionalidades que agregam valor ao sistema, mas podem ser implementadas em etapas posteriores sem comprometer o fluxo principal.
+* **Won't Have (Neste ciclo):** Requisitos que não fazem parte do MVP atual e possuem menor prioridade de implementação neste momento.
+
 
 ---
 
@@ -72,9 +73,14 @@ Para garantir uma entrega iterativa e alinhada às expectativas da Engenharia de
 | **Should Have** | **RF05** | Inteligência Criminal e Manchas Criminais | Introduz cálculo georreferenciado e aplicação de inteligência sobre os dados.     |
 | **Should Have** | **RF07** | Gestão de Laudos Periciais                | Integra a Polícia Científica ao fluxo através de anexação de laudos técnicos.     |
 | **Could Have**  | **RF06** | Gestão de Inquéritos e Vinculação         | Agrupa ocorrências com identificação automática de padrões criminais.             |
-| **Could Have**  | **RF08** | Autenticação e Validação de Documentos    | Portal público de consulta via chave/QR Code sem autenticação prévia.             |
+| **Could Have**  | **RF08** | Autenticação e Validação de Documentos    | Portal público de consulta por chave de segurança, sem autenticação prévia.             |
 | **Could Have**  | **RF09** | Medidas Protetivas e Restrições           | Monitoramento de prazos judiciais e alertas de vencimento em 72h.                 |
 | **Won't Have**  | **RF10** | Comunicação Interagências                 | Canal de mensagens sigilosas entre departamentos, desenvolvido como extensão.     |
+
+> **Observação:** Para o MVP atual, somente os requisitos classificados como **Must Have**
+> (RF01, RF04 e RF02) fazem parte do escopo de implementação.
+> Os requisitos classificados como **Should Have** e **Could Have** representam prioridades
+> de evolução para iterações posteriores e não fazem parte do escopo deste MVP.
 
 ---
 
@@ -881,27 +887,40 @@ O MVP deverá permitir:
 
 ---
 
-## 28. Requisitos Não Funcionais do MVP
+## 28. Critérios Técnicos do MVP
 
-### RNF01 — Tempo Real
+### CT01 — Tempo Real
 
 As posições das viaturas devem ser refletidas no frontend sem recarregamento manual da página.
 
-### RNF02 — Simplicidade
+### CT02 — Simplicidade
 
 A implementação deverá evitar componentes e infraestrutura que não sejam necessários para o fluxo principal.
 
-### RNF03 — Confiabilidade Básica
+### CT03 — Confiabilidade Básica
 
 Erros de comunicação ou persistência devem resultar em mensagens claras para o usuário.
 
-### RNF04 — Manutenibilidade
+### CT04 — Manutenibilidade
 
 Os módulos devem possuir responsabilidades claras e baixo acoplamento.
 
-### RNF05 — Desenvolvimento Incremental
+### CT05 — Desenvolvimento Incremental
 
 A estrutura deve permitir que os requisitos futuros sejam adicionados sem necessidade de reescrever todo o MVP.
+
+### 28.1 Relação com os Requisitos Não Funcionais Originais
+
+Os critérios técnicos definidos para o MVP complementam, mas não substituem,
+os requisitos não funcionais definidos originalmente para o SGOPI Sentinela.
+
+| Requisito | Atendimento no MVP | Justificativa |
+| :-------- | :----------------- | :------------ |
+| **RNF01 — Desempenho e Tempo Real** | Parcial | O MVP contempla atualização em tempo real das posições simuladas das viaturas e do mapa. |
+| **RNF02 — Proteção e Controle de Acesso** | Parcial | Os perfis de Agente, Delegado e Operador serão simulados na interface, sem autenticação e autorização reais no backend. |
+| **RNF03 — Segurança e Auditoria** | Adiado | Não será implementado um mecanismo específico de auditoria neste MVP; serão utilizados apenas logs básicos da aplicação. |
+| **RNF04 — Confiabilidade e Tolerância a Falhas** | Parcial | O MVP prevê tratamento simplificado da falha de GPS, utilizando a última posição conhecida e impedindo o despacho automático baseado em informação desatualizada. |
+| **RNF05 — Manutenibilidade e Desacoplamento** | Atendido no escopo do MVP| A organização modular e a aplicação simplificada da Arquitetura Hexagonal buscam manter responsabilidades claras e baixo acoplamento. |
 
 ---
 
@@ -1092,7 +1111,7 @@ Não implementar agrupamento e análise automática de ocorrências.
 
 ### RF08 — Autenticação de Documentos
 
-Não implementar portal público ou QR Code.
+Não implementar portal público ou validação por chave de segurança.
 
 ### RF09 — Medidas Protetivas
 
@@ -1123,8 +1142,8 @@ As decisões abaixo permanecem abertas e poderão ser tomadas durante a implemen
 
 | Decisão                     | Estado                                    |
 | :-------------------------- | :---------------------------------------- |
-| Backend                     | NestJS                                    |
-| Linguagem                   | TypeScript                                |
+| Backend                     | **A definir pelo grupo**                                    |
+| Linguagem                   | **A definir pelo grupo**                               |
 | Arquitetura                 | Hexagonal, aplicada de forma simplificada |
 | Estilo de aplicação         | Monólito modular                          |
 | Banco                       | PostgreSQL + PostGIS — recomendação       |
