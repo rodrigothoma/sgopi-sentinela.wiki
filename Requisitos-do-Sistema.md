@@ -96,4 +96,4 @@ Direciona a adoção da **Arquitetura Hexagonal**, mantendo o núcleo de negóci
 | :--- | :--- |
 | [Planejamento do MVP](Planejamento-MVP) | Priorização dos requisitos, escopo, fluxo e critérios de aceite do MVP. |
 | [Documentação de Engenharia](https://github.com/rodrigothoma/sgopi-sentinela/blob/main/docs/DOCUMENTACAO_DE_ENGENHARIA.md) | Especificação completa dos requisitos, arquitetura, modelagem e casos de uso. |
-| [Modelagem UML](https://github.com/rodrigothoma/sgopi-sentinela/tree/main/docs/diagramas) | Diagramas de casos de uso, pacotes, componentes, classes, implantação e sequência. |
+| [Modelagem UML](Modelagem-UML) | Diagramas de casos de uso, pacotes, componentes, classes, implantação e sequência. |
