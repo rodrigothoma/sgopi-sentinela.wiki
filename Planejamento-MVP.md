@@ -1,8 +1,12 @@
 # 🎯 Planejamento do MVP — SGOPI Sentinela
 
-Este documento formaliza o planejamento de escopo e a matriz de priorização de requisitos (**MoSCoW**).
+Este documento formaliza o planejamento de escopo, priorização e estratégia de implementação do **MVP (Minimum Viable Product)** do SGOPI Sentinela.
 
-O MVP tem como foco principal validar o fluxo de dados do SGOPI Sentinela, desde o preenchimento de uma ocorrência até sua persistência no banco de dados e a visualização das coordenadas das viaturas em tempo real no mapa.
+O MVP tem como objetivo validar o fluxo técnico e operacional principal do sistema, desde o registro de uma ocorrência policial, sua revisão e validação pelo Delegado, até o monitoramento de viaturas e execução do despacho tático com coordenadas simuladas em tempo real.
+
+A implementação seguirá a arquitetura e a stack tecnológica definidas na **Documentação de Engenharia de Software** do projeto.
+
+> **Princípio do MVP:** validar o fluxo principal do sistema antes de expandir para os demais módulos.
 
 ---
 
@@ -52,57 +56,86 @@ O MVP tem como foco principal validar o fluxo de dados do SGOPI Sentinela, desde
 
 ## 1. Metodologia de Priorização (MoSCoW)
 
-Para garantir uma entrega iterativa e alinhada às expectativas da Engenharia de Software, os requisitos foram categorizados em:
+Para orientar o desenvolvimento incremental, os requisitos foram classificados utilizando a técnica **MoSCoW**:
 
-* **Must Have (Essencial / MVP):** Requisitos indispensáveis para o funcionamento ponta a ponta da primeira versão do sistema.
-* **Should Have (Importante):** Funcionalidades de alto valor que não fazem parte do atual MVP, mas possuem prioridade para as próximas iterações.
-* **Could Have (Desejável):** Funcionalidades que agregam valor ao sistema, mas podem ser implementadas em etapas posteriores sem comprometer o fluxo principal.
-* **Won't Have (Neste ciclo):** Requisitos que não fazem parte do MVP atual e possuem menor prioridade de implementação neste momento.
+* **Must Have (Essencial / MVP):** requisitos indispensáveis para validar o fluxo principal da primeira versão.
+* **Should Have (Importante):** funcionalidades de alto valor destinadas às próximas iterações.
+* **Could Have (Desejável):** funcionalidades que agregam valor e poderão ser incorporadas posteriormente.
+* **Won't Have (Neste ciclo):** funcionalidades que não fazem parte do primeiro ciclo de implementação.
 
+A priorização original dos requisitos permanece como referência para definição do escopo do MVP.
 
 ---
 
 ## 2. Matriz de Priorização de Requisitos
 
-| Categoria       | ID       | Requisito                                 | Justificativa de Engenharia                                                       |
-| :-------------- | :------- | :---------------------------------------- | :-------------------------------------------------------------------------------- |
-| **Must Have**   | **RF01** | Gestão de Ocorrência Policial             | Núcleo de entrada de dados; indispensável para alimentar todo o ecossistema.      |
-| **Must Have**   | **RF04** | Fluxo de Aprovação e Revisão              | Garante o ciclo de validação formal pelo Delegado antes do encaminhamento tático. |
-| **Must Have**   | **RF02** | Monitoramento e Despacho Tático           | Valida a comunicação em tempo real entre backend, simulador e mapa.               |
-| **Should Have** | **RF03** | Gestão de Inventário de Apreensões        | Inicia a formalização jurídica e a cadeia de custódia vinculada à ocorrência.     |
-| **Should Have** | **RF05** | Inteligência Criminal e Manchas Criminais | Introduz cálculo georreferenciado e aplicação de inteligência sobre os dados.     |
-| **Should Have** | **RF07** | Gestão de Laudos Periciais                | Integra a Polícia Científica ao fluxo através de anexação de laudos técnicos.     |
-| **Could Have**  | **RF06** | Gestão de Inquéritos e Vinculação         | Agrupa ocorrências com identificação automática de padrões criminais.             |
-| **Could Have**  | **RF08** | Autenticação e Validação de Documentos    | Portal público de consulta por chave de segurança, sem autenticação prévia.             |
-| **Could Have**  | **RF09** | Medidas Protetivas e Restrições           | Monitoramento de prazos judiciais e alertas de vencimento em 72h.                 |
-| **Won't Have**  | **RF10** | Comunicação Interagências                 | Canal de mensagens sigilosas entre departamentos, desenvolvido como extensão.     |
+A priorização seguiu critérios técnicos de viabilidade, dependência funcional e valor de entrega para a Engenharia de Software.
+
+- **Must Have (MVP atual):** requisitos indispensáveis para o funcionamento ponta a ponta da primeira versão.
+- **Should Have (Evolução prioritária):** requisitos importantes para as próximas iterações, mas fora do MVP atual.
+- **Could Have (Evolução futura):** requisitos desejáveis que podem ser implementados posteriormente sem comprometer o fluxo principal.
+- **Won't Have (Fora do escopo deste ciclo):** requisitos que não fazem parte do ciclo atual de desenvolvimento.
+
+| Categoria | ID | Requisito | Justificativa de Engenharia |
+| :--- | :--- | :--- | :--- |
+| **Must Have** *(MVP Essencial)* | **RF01** | Gestão de Ocorrência Policial | Núcleo de entrada de dados; indispensável para alimentar todo o ecossistema e as demais funcionalidades. |
+| **Must Have** *(MVP Essencial)* | **RF04** | Fluxo de Aprovação e Revisão | Garante a revisão e validação da ocorrência pelo Delegado antes do encaminhamento tático. |
+| **Must Have** *(MVP Essencial)* | **RF02** | Monitoramento e Despacho Tático | Valida a integração entre ocorrência, geolocalização, viaturas, comunicação em tempo real e despacho. |
+| **Should Have** *(Alta Prioridade)* | **RF03** | Gestão de Inventário de Apreensões | Inicia a formalização jurídica de bens e objetos apreendidos vinculados às ocorrências. |
+| **Should Have** *(Alta Prioridade)* | **RF05** | Inteligência Criminal e Manchas Criminais | Introduz análise georreferenciada e aplicação de inteligência sobre os dados criminais. |
+| **Should Have** *(Alta Prioridade)* | **RF07** | Gestão de Laudos Periciais | Integra a Polícia Científica ao fluxo através da gestão de laudos técnicos. |
+| **Could Have** *(Média Prioridade)* | **RF06** | Gestão de Inquéritos e Vinculação | Permite agrupar ocorrências e identificar possíveis conexões entre casos. |
+| **Could Have** *(Média Prioridade)* | **RF08** | Autenticação e Validação Pública de Documentos | Permite a consulta pública da autenticidade de documentos por chave de segurança ou QR Code. |
+| **Could Have** *(Média Prioridade)* | **RF09** | Medidas Protetivas e Restrições | Permite o controle de medidas judiciais e alertas relacionados aos seus prazos. |
+| **Won't Have** *(Próximos Ciclos)* | **RF10** | Comunicação Interagências | Canal de comunicação formal entre diferentes departamentos, previsto para uma evolução futura. |
 
 > **Observação:** Para o MVP atual, somente os requisitos classificados como **Must Have**
-> (RF01, RF04 e RF02) fazem parte do escopo de implementação.
-> Os requisitos classificados como **Should Have** e **Could Have** representam prioridades
-> de evolução para iterações posteriores e não fazem parte do escopo deste MVP.
+> (**RF01, RF04 e RF02**) fazem parte do escopo de implementação.
+> Os requisitos classificados como **Should Have**, **Could Have** e **Won't Have**
+> permanecem como funcionalidades planejadas para evoluções futuras e não fazem parte
+> deste MVP.
 
 ---
 
 ## 3. Visão Geral do MVP
 
-O SGOPI Sentinela é um Sistema de Gestão de Ocorrências Policiais Integradas concebido para centralizar o registro, a revisão e o encaminhamento de ocorrências policiais, além de possibilitar futuramente a integração com recursos de geolocalização, inteligência criminal, perícia, inquéritos, documentos e comunicação interagências.
+O SGOPI Sentinela é um Sistema de Gestão de Ocorrências Policiais Integradas concebido para centralizar o registro, a revisão e o encaminhamento de ocorrências policiais.
 
-Para esta primeira versão, o sistema será tratado como um **MVP técnico e funcional**, concentrado no fluxo principal de dados:
+A solução completa prevê também recursos de apreensões, inteligência criminal, perícia, inquéritos, autenticação de documentos, medidas protetivas e comunicação interagências.
+
+O MVP concentra-se no fluxo funcional necessário para validar a operação básica do sistema:
 
 ```text
-Formulário
-    ↓
-API
-    ↓
-Banco Relacional
-    ↓
-Regra de Negócio
-    ↓
-Mapa / Interface em Tempo Real
-```
+Agente Policial
+      ↓
+Registro da Ocorrência
+      ↓
+Núcleo do SGOPI
+      ↓
+Persistência
+      ↓
+Delegado
+      ↓
+Revisão e Validação
+      ↓
+Ocorrência Validada
+      ↓
+Operador da Central
+      ↓
+Monitoramento das Viaturas
+      ↓
+GPS Simulado
+      ↓
+WebSocket
+      ↓
+Mapa em Tempo Real
+      ↓
+Cálculo de Proximidade
+      ↓
+Despacho Tático
+````
 
-O objetivo é validar a comunicação entre as principais partes do sistema antes da implementação dos módulos secundários.
+O objetivo é demonstrar a integração entre as principais partes do sistema antes da expansão para os demais requisitos.
 
 ---
 
@@ -110,42 +143,46 @@ O objetivo é validar a comunicação entre as principais partes do sistema ante
 
 ### 4.1 Objetivo principal
 
-Construir uma primeira versão funcional capaz de executar o fluxo:
+O objetivo do MVP é validar o fluxo técnico e operacional ponta a ponta:
 
 ```text
 Agente
   ↓
-Preenche ocorrência
+Registra ocorrência
   ↓
-Sistema salva no banco
+Sistema persiste os dados
   ↓
-Ocorrência aguarda revisão
+Ocorrência aguardando revisão
   ↓
 Delegado revisa
   ↓
-Ocorrência é validada
+Ocorrência validada
   ↓
 Operador visualiza a ocorrência
   ↓
 Viaturas enviam coordenadas
   ↓
-Mapa recebe atualização em tempo real
+Mapa é atualizado em tempo real
   ↓
-Operador seleciona viatura
+Sistema calcula viaturas próximas
   ↓
-Despacho
+Operador realiza despacho
 ```
 
 ### 4.2 O que o MVP deve validar
 
-O MVP deverá validar principalmente:
+O MVP deverá demonstrar:
 
-1. O envio dos dados do formulário para a API.
-2. A persistência dos dados no banco relacional.
-3. O fluxo básico de revisão da ocorrência.
-4. A comunicação em tempo real das posições das viaturas.
-5. A atualização do mapa sem recarregar a página.
-6. A seleção de uma viatura para atendimento.
+1. registro estruturado de ocorrências;
+2. persistência dos dados;
+3. revisão e validação pelo Delegado;
+4. monitoramento das viaturas;
+5. atualização do mapa em tempo real;
+6. simulação de telemetria GPS;
+7. cálculo de proximidade;
+8. geração de uma ordem de despacho.
+
+Esse fluxo constitui o **walking skeleton** da primeira versão.
 
 ---
 
@@ -153,229 +190,271 @@ O MVP deverá validar principalmente:
 
 A hipótese técnica do MVP é:
 
-> Uma aplicação construída com TypeScript e NestJS, utilizando uma estrutura modular, banco relacional, WebSockets e dados geográficos, será capaz de sustentar o fluxo básico de registro, revisão e despacho, mantendo implementação simples e suficiente para a validação técnica do projeto.
+> Uma arquitetura baseada em **Ports & Adapters (Arquitetura Hexagonal)**, associada à utilização de WebSockets, permitirá manter o núcleo de domínio desacoplado das tecnologias externas enquanto suporta atualizações contínuas da telemetria das viaturas.
 
-A Arquitetura Hexagonal definida anteriormente será mantida como referência, porém sua aplicação no MVP deverá ser feita de forma pragmática, evitando abstrações que não contribuam diretamente para o fluxo validado.
+A solução utilizará o núcleo da aplicação separado dos adaptadores responsáveis pela comunicação HTTP, WebSocket, persistência, mapas e demais recursos externos.
 
 ---
 
 ## 6. Escopo do MVP
 
-O MVP será composto pelos três requisitos classificados como **Must Have**:
+O MVP será composto pelos seguintes requisitos principais:
 
 ### RF01 — Gestão de Ocorrência Policial
 
-Permitir o preenchimento e armazenamento de uma ocorrência.
+O sistema deverá permitir:
+
+* registrar uma ocorrência;
+* registrar a descrição circunstanciada do fato;
+* qualificar os envolvidos;
+* registrar localização;
+* informar a tipificação da ocorrência;
+* armazenar evidências digitais previstas para o processo;
+* gerar um número de protocolo;
+* persistir os dados da ocorrência.
 
 ### RF04 — Fluxo de Aprovação e Revisão
 
-Permitir que uma ocorrência registrada seja revisada, corrigida ou validada.
+O sistema deverá permitir:
+
+* listar ocorrências pendentes;
+* visualizar os dados da ocorrência;
+* revisar as informações;
+* inserir despacho da autoridade;
+* validar a ocorrência;
+* rejeitar ou solicitar correção;
+* atualizar o status;
+* liberar a ocorrência validada para o fluxo tático.
 
 ### RF02 — Monitoramento e Despacho Tático
 
-Permitir visualizar as viaturas no mapa, receber suas coordenadas em tempo real e realizar o despacho.
+O sistema deverá permitir:
 
-Esses três requisitos formam o menor fluxo funcional capaz de representar o objetivo central do MVP.
+* visualizar ocorrências disponíveis;
+* visualizar viaturas;
+* acompanhar suas posições em tempo real;
+* utilizar mapa interativo;
+* calcular proximidade;
+* sugerir as viaturas mais próximas;
+* selecionar uma viatura;
+* emitir a ordem de despacho;
+* atualizar o status da viatura e da ocorrência.
+
+O escopo do MVP definido na Engenharia inclui explicitamente registro completo, revisão, painel tático, GPS simulado, cálculo de proximidade e despacho. 
 
 ---
 
 ## 7. Limites do MVP
 
-Para evitar overengineering e expansão do escopo, o MVP terá os seguintes limites:
+O MVP não implementará todas as funcionalidades previstas para o sistema completo.
 
-### 7.1 Dados do formulário
+### 7.1 Funcionalidades futuras
 
-O formulário trabalhará apenas com dados necessários para o fluxo principal.
+Ficam fora do primeiro ciclo os requisitos:
 
-Nesta primeira versão, as informações textuais da ocorrência serão armazenadas como texto.
+* RF03 — Inventário de Apreensões;
+* RF05 — Inteligência Criminal;
+* RF06 — Inquéritos;
+* RF07 — Laudos Periciais;
+* RF08 — Autenticação Pública de Documentos;
+* RF09 — Medidas Protetivas;
+* RF10 — Comunicação Interagências.
 
-Não será implementado armazenamento de arquivos ou evidências digitais.
+### 7.2 Evidências
 
-### 7.2 Autenticação
+O RF01 prevê armazenamento de evidências digitais no sistema completo.
 
-Não haverá autenticação real ou validação de segurança no backend.
+No MVP, não será implementado o armazenamento de arquivos multimídia pesados, especialmente áudio e vídeo pericial.
 
-A troca de perfil será simulada pela própria interface.
+### 7.3 Documentos oficiais
 
-### 7.3 Dados de viaturas
+Não será implementada, neste ciclo, a geração de PDF com carimbo de tempo ICP-Brasil.
 
-As viaturas serão simuladas.
+### 7.4 GPS
 
-Não haverá integração com dispositivos GPS reais.
+Não haverá integração com hardware real de GPS veicular.
 
-### 7.4 Infraestrutura
+Será utilizado um simulador de telemetria.
 
-Não serão introduzidos serviços distribuídos, filas ou brokers de mensagens neste ciclo.
+### 7.5 Comunicação interagências
 
-### 7.5 Auditoria e Observabilidade
+O módulo de comunicação interagências permanecerá fora do primeiro ciclo.
 
-Não será implementado um sistema específico de auditoria ou observabilidade neste MVP.
-
-O acompanhamento básico do funcionamento será realizado por meio dos **logs nativos do console da aplicação**.
+Os limites definidos na Documentação de Engenharia incluem explicitamente esses itens. 
 
 ---
 
 ## 8. Usuários do MVP
 
-O MVP terá três perfis simulados:
+O MVP envolve principalmente os seguintes atores:
 
-| Perfil              | Responsabilidade                       |
-| :------------------ | :------------------------------------- |
-| Agente Policial     | Registrar e corrigir ocorrência        |
-| Delegado            | Revisar e validar ocorrência           |
-| Operador da Central | Monitorar viaturas e realizar despacho |
+| Perfil                  | Responsabilidade                          |
+| :---------------------- | :---------------------------------------- |
+| **Agente Policial**     | Registrar e acompanhar ocorrências.       |
+| **Delegado de Polícia** | Revisar, validar ou rejeitar ocorrências. |
+| **Operador da Central** | Monitorar viaturas e realizar despachos.  |
 
-A troca de usuário será feita pela interface através de controles como:
+A Documentação de Engenharia também prevê outros atores para os módulos futuros, como Perito, Supervisor e Cidadão.
 
-```text
-[ Entrar como Agente ]
-
-[ Entrar como Delegado ]
-
-[ Entrar como Operador ]
-```
-
-Esses controles representam apenas uma simulação de perfil para a demonstração do fluxo.
+Esses perfis não fazem parte do fluxo funcional central da primeira versão.
 
 ---
 
 ## 9. Fluxo Funcional Principal
 
-O fluxo principal do MVP será:
+O fluxo ponta a ponta do MVP será:
 
 ```text
-┌─────────────────┐
-│ Agente          │
-│ Preenche dados  │
-└────────┬────────┘
+┌──────────────────┐
+│ Agente Policial  │
+│ Registra         │
+│ ocorrência       │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ API NestJS      │
-│ Valida e salva  │
-└────────┬────────┘
+┌──────────────────┐
+│ Backend / Core    │
+│ Processa dados   │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ Banco Relacional│
-│ Ocorrência      │
-└────────┬────────┘
+┌──────────────────┐
+│ Banco PostgreSQL │
+│ Persistência     │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ Delegado        │
-│ Revisa          │
-└────────┬────────┘
+┌──────────────────┐
+│ Delegado         │
+│ Revisa/Valida    │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ Ocorrência      │
-│ Validada        │
-└────────┬────────┘
+┌──────────────────┐
+│ Ocorrência       │
+│ Validada         │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ Central         │
-│ Monitoramento   │
-└────────┬────────┘
+┌──────────────────┐
+│ Operador         │
+│ Central Tática   │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ WebSocket       │
-│ Coordenadas GPS │
-└────────┬────────┘
+┌──────────────────┐
+│ GPS Simulado     │
+│ das Viaturas     │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ Mapa            │
-│ Tempo real      │
-└────────┬────────┘
+┌──────────────────┐
+│ WebSocket        │
+│ Tempo Real       │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│ Despacho        │
-└─────────────────┘
+┌──────────────────┐
+│ Mapa Tático      │
+│ Leaflet / OSM    │
+└────────┬─────────┘
+         │
+         ▼
+┌──────────────────┐
+│ Cálculo de       │
+│ Proximidade      │
+└────────┬─────────┘
+         │
+         ▼
+┌──────────────────┐
+│ Despacho         │
+│ da Viatura       │
+└──────────────────┘
 ```
+
+Esse fluxo corresponde à proposta de MVP registrada na Documentação de Engenharia. 
 
 ---
 
 ## 10. Registro da Ocorrência
 
-O Agente deverá preencher um formulário para registrar uma nova ocorrência.
+O Agente Policial deverá acessar o módulo de ocorrências e iniciar um novo registro.
 
-O formulário deverá conter apenas os dados necessários para demonstrar o fluxo principal.
+O formulário deverá contemplar os dados necessários ao registro da ocorrência, incluindo:
 
-Como base inicial:
-
-* descrição do fato;
+* descrição circunstanciada do fato;
 * envolvidos;
 * localização;
-* dados necessários para identificação da ocorrência.
-
-Ao enviar o formulário:
-
-1. O frontend envia os dados para a API.
-2. A API valida os campos obrigatórios.
-3. A ocorrência é persistida no banco.
-4. Um protocolo é gerado.
-5. O status inicial é definido.
-6. O frontend recebe a confirmação.
+* tipificação;
+* evidências previstas para a ocorrência.
 
 Fluxo:
 
 ```text
 Formulário
     ↓
-POST /occurrences
-    ↓
 Validação
     ↓
-INSERT no banco
+Persistência
     ↓
-Protocolo
+Geração de protocolo
     ↓
-Aguardando revisão
+Status "Aguardando Revisão"
 ```
+
+Toda ocorrência recém-criada deverá entrar no fluxo de revisão.
+
+No processo descrito pela Engenharia, o Agente deve estar autenticado para realizar o registro. 
 
 ---
 
 ## 11. Revisão da Ocorrência
 
-O Delegado deverá visualizar as ocorrências que aguardam revisão.
+O Delegado deverá acessar a fila de ocorrências pendentes.
 
-O fluxo será:
+O fluxo principal será:
 
 ```text
 Aguardando Revisão
         │
-        ├── Validar ─────────► Validada
+        ├── Validar
+        │      ↓
+        │   Validada
         │
-        └── Solicitar Correção
-                    │
-                    ▼
-               Em Correção
-                    │
-                    ▼
-                  Agente
+        └── Rejeitar / Solicitar Correção
+                   ↓
+          Retorno ao fluxo do Agente
 ```
 
-O objetivo deste fluxo é validar a comunicação entre diferentes etapas do sistema sem introduzir mecanismos adicionais de autenticação ou auditoria.
+Durante a revisão, o Delegado poderá:
+
+* analisar a narrativa;
+* verificar os envolvidos;
+* avaliar a tipificação;
+* inserir despacho;
+* validar;
+* rejeitar ou solicitar correção.
+
+Somente usuários com perfil de **Delegado** poderão realizar a validação.
+
+Após a validação, a ocorrência fica liberada para o painel tático. A Documentação de Engenharia também prevê registro do ato e notificação ao Agente. 
 
 ---
 
 ## 12. Monitoramento das Viaturas
 
-O Operador da Central terá acesso a um painel de monitoramento.
+O Operador da Central terá acesso ao painel tático.
 
 O painel deverá apresentar:
 
-* viaturas cadastradas;
-* posição atual;
-* situação da viatura;
-* ocorrências disponíveis para atendimento;
-* mapa com atualização em tempo real.
+* ocorrências disponíveis;
+* viaturas;
+* posição das viaturas;
+* situação das viaturas;
+* mapa interativo;
+* informações necessárias para o despacho.
 
-O foco técnico desta funcionalidade é:
+A comunicação principal será:
 
 ```text
 Coordenada
@@ -389,359 +468,368 @@ Frontend
 Mapa
 ```
 
+O painel utilizará **Leaflet** com dados cartográficos provenientes do **OpenStreetMap**, conforme definido na stack do projeto. 
+
 ---
 
 ## 13. Simulação de GPS
 
-As posições das viaturas serão geradas por um simulador.
+Como o MVP não utilizará equipamentos físicos, a telemetria das viaturas será simulada.
 
 O simulador deverá:
 
-1. possuir algumas viaturas;
-2. definir uma posição inicial;
-3. alterar as coordenadas ao longo do tempo;
-4. enviar as novas posições;
+1. representar algumas viaturas;
+2. definir posições iniciais;
+3. alterar suas coordenadas;
+4. enviar coordenadas periodicamente;
 5. permitir visualizar o deslocamento no mapa.
 
-Fluxo:
+O fluxo será:
 
 ```text
-Simulador
-    ↓
+Simulador GPS
+      ↓
 Coordenada
-    ↓
+      ↓
+Backend
+      ↓
 WebSocket
-    ↓
-NestJS
-    ↓
-WebSocket
-    ↓
+      ↓
 Frontend
-    ↓
+      ↓
 Mapa
 ```
 
-O objetivo é demonstrar o comportamento de tempo real sem depender de equipamentos físicos.
+O simulador poderá ser implementado como um script independente, inclusive utilizando Python, conforme previsto na documentação de engenharia. 
 
 ---
 
 ## 14. Estratégia de WebSockets
 
-WebSockets serão utilizados exclusivamente nas partes que realmente precisam de comunicação em tempo real.
+WebSockets serão utilizados nas funcionalidades que exigem comunicação em tempo real.
 
-Neste MVP, o principal uso será a atualização das posições das viaturas.
+O principal uso será:
 
-### Não utilizar neste momento
+* atualização da posição das viaturas;
+* atualização do estado relacionado ao monitoramento;
+* comunicação das informações necessárias ao painel tático.
 
-* RabbitMQ;
-* Kafka;
-* sistemas de mensageria distribuída;
-* mecanismos adicionais de processamento assíncrono.
+A stack definida na Engenharia utiliza **WebSockets com STOMP/SockJS**. 
 
-A comunicação será direta:
+Fluxo:
 
 ```text
 Simulador
     ↕
 WebSocket
     ↕
-NestJS
+Backend
     ↕
 WebSocket
     ↕
 Frontend
 ```
 
-Essa abordagem reduz a infraestrutura necessária e facilita a demonstração do comportamento em tempo real.
+Não será utilizado um broker de mensageria distribuída apenas para viabilizar o fluxo do MVP.
 
 ---
 
 ## 15. Despacho Tático
 
-Ao selecionar uma ocorrência, o Operador deverá visualizar as viaturas disponíveis.
+Após uma ocorrência ser validada, o Operador poderá selecioná-la no painel tático.
 
-O sistema deverá apresentar as viaturas próximas à ocorrência com base em suas coordenadas.
+O sistema deverá:
+
+1. identificar as viaturas disponíveis;
+2. consultar suas últimas posições;
+3. calcular a distância até a ocorrência;
+4. ordenar as viaturas;
+5. apresentar as unidades mais próximas;
+6. permitir a seleção da viatura;
+7. gerar a ordem de despacho.
 
 Fluxo:
 
 ```text
-Ocorrência
-    ↓
+Ocorrência Validada
+        ↓
 Localização
-    ↓
-Buscar viaturas disponíveis
-    ↓
-Calcular distância
-    ↓
-Ordenar viaturas
-    ↓
-Operador seleciona
-    ↓
+        ↓
+Viaturas Disponíveis
+        ↓
+Cálculo de Distância
+        ↓
+Ordenação
+        ↓
+Sugestão das Viaturas Mais Próximas
+        ↓
+Operador Seleciona
+        ↓
 Despacho
 ```
+
+A proposta da Engenharia prevê a sugestão das **3 viaturas mais próximas**. 
 
 Após o despacho:
 
 ```text
-Viatura
-    ↓
-Vinculada à ocorrência
-    ↓
-Ocorrência em atendimento
+Viatura → Em Deslocamento
+Ocorrência → Em Atendimento
 ```
 
 ---
 
 ## 16. Tratamento da Falha de GPS
 
-Caso uma viatura pare de enviar coordenadas, o sistema deverá considerar sua última posição recebida.
+Caso a última coordenada recebida esteja desatualizada ou o sinal da viatura seja perdido, o sistema deverá identificar essa condição.
 
-No MVP:
+O comportamento previsto é:
 
 ```text
-Sem nova coordenada
+Perda do sinal GPS
         ↓
 Última posição conhecida
         ↓
-Viatura marcada como indisponível para cálculo automático
+Viatura sinalizada
+        ↓
+Despacho automático bloqueado
+        ↓
+Seleção manual disponível
 ```
 
-A implementação de mecanismos complexos de recuperação não faz parte deste ciclo.
-
-O objetivo é apenas impedir que uma posição desatualizada seja tratada como posição atual.
+A Documentação de Engenharia prevê que, em caso de falha de GPS, o despacho automático seja bloqueado e seja possível selecionar manualmente uma unidade utilizando a última posição conhecida. 
 
 ---
 
 ## 17. Arquitetura
 
-A arquitetura continuará baseada no conceito de **Arquitetura Hexagonal**, porém será aplicada de maneira simplificada.
+O MVP seguirá a **Arquitetura Hexagonal (Ports & Adapters)** definida na Documentação de Engenharia.
+
+A estrutura conceitual será:
 
 ```text
-             ┌──────────────────────┐
-             │      Frontend        │
-             │   Formulários/Mapa   │
-             └──────────┬───────────┘
-                        │
-                  REST / WebSocket
-                        │
-                        ▼
-             ┌──────────────────────┐
-             │    NestJS Backend    │
-             │                      │
-             │ Ocorrências          │
-             │ Revisão              │
-             │ Viaturas             │
-             │ Despacho             │
-             └──────────┬───────────┘
-                        │
-                        ▼
-             ┌──────────────────────┐
-             │   Banco Relacional   │
-             │    + dados geográficos│
-             └──────────────────────┘
+                 ┌────────────────────────┐
+                 │ Adaptadores de Entrada │
+                 │ REST / WebSocket / UI  │
+                 └────────────┬───────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Portas de Entrada      │
+                 │ Inbound Ports           │
+                 └────────────┬───────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Núcleo da Aplicação    │
+                 │                        │
+                 │ Casos de Uso           │
+                 │ Entidades de Domínio   │
+                 │ Regras de Negócio      │
+                 └────────────┬───────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Portas de Saída        │
+                 │ Outbound Ports          │
+                 └────────────┬───────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Adaptadores de Saída   │
+                 │ JPA / PostgreSQL       │
+                 │ GPS / Mapas / Auditoria│
+                 └────────────────────────┘
 ```
 
-A principal preocupação arquitetural neste momento é separar:
+A principal finalidade é impedir que as regras de negócio dependam diretamente de frameworks, banco de dados, mapas ou outros recursos externos.
 
-* interface;
-* regras básicas da aplicação;
-* persistência;
-* comunicação em tempo real.
-
-Não será criada uma quantidade excessiva de abstrações apenas para reproduzir formalmente uma arquitetura mais complexa.
+Essa divisão está explicitamente descrita na Arquitetura de Engenharia. 
 
 ---
 
 ## 18. Estratégia de Implementação
 
-### 18.1 Monólito Modular
+### 18.1 Aplicação
 
-O MVP será implementado como uma única aplicação NestJS.
+O sistema será implementado utilizando:
 
-Os módulos deverão ser separados por responsabilidade:
+* **Java 21+**;
+* **Spring Boot 3**;
+* **Maven ou Gradle**;
+* **PostgreSQL**;
+* **Spring Data JPA / Hibernate**;
+* **Leaflet / OpenStreetMap**;
+* **WebSocket com STOMP/SockJS**.
+
+Essa é a stack definida na Documentação de Engenharia. 
+
+### 18.2 Princípio arquitetural
+
+O Spring deverá ser utilizado principalmente nas camadas de infraestrutura, adaptadores e inicialização da aplicação.
+
+O núcleo de domínio deverá permanecer desacoplado das tecnologias externas.
+
+### 18.3 Desenvolvimento incremental
+
+A implementação deverá priorizar primeiro:
 
 ```text
-SGOPI Backend
-│
-├── occurrences
-├── review
-├── vehicles
-├── dispatch
-└── common
+RF01
+  ↓
+RF04
+  ↓
+RF02
 ```
 
-Essa estrutura permite desenvolver rapidamente mantendo o código organizado.
-
-### 18.2 Princípio para o MVP
-
-A prioridade será:
-
-> **Código simples, modular e direto, evitando abstrações antes de existir uma necessidade real.**
-
-A Arquitetura Hexagonal servirá como orientação para manter o desacoplamento, mas sem exigir uma implementação extensa de DDD, múltiplas camadas ou padrões que não sejam necessários para o fluxo.
+Somente após o fluxo principal estar funcional deverão ser incorporados os requisitos das próximas iterações.
 
 ---
 
 ## 19. Organização do Backend
 
-A organização deverá utilizar a estrutura modular nativa do NestJS.
+O backend utilizará uma organização baseada nos conceitos da Arquitetura Hexagonal.
 
-Exemplo:
+Estrutura conceitual:
 
 ```text
 src/
-├── occurrences/
-│   ├── occurrences.controller.ts
-│   ├── occurrences.service.ts
-│   ├── occurrences.module.ts
-│   ├── dto/
-│   └── entities/
 │
-├── review/
-│   ├── review.controller.ts
-│   ├── review.service.ts
-│   └── review.module.ts
+├── domain/
+│   ├── entities/
+│   └── rules/
 │
-├── vehicles/
-│   ├── vehicles.gateway.ts
-│   ├── vehicles.service.ts
-│   └── vehicles.module.ts
+├── application/
+│   └── usecases/
 │
-├── dispatch/
-│   ├── dispatch.controller.ts
-│   ├── dispatch.service.ts
-│   └── dispatch.module.ts
+├── ports/
+│   ├── inbound/
+│   └── outbound/
 │
-└── app.module.ts
+└── adapters/
+    ├── inbound/
+    │   ├── rest/
+    │   └── websocket/
+    │
+    └── outbound/
+        ├── persistence/
+        ├── gps/
+        ├── maps/
+        └── audit/
 ```
 
-Não será exigida uma separação rígida entre `domain`, `application`, `infrastructure` e `presentation`.
+Os nomes e pacotes concretos poderão ser ajustados durante a implementação, desde que preservem a separação entre:
 
-O código deverá priorizar:
+* domínio;
+* aplicação;
+* portas;
+* adaptadores.
 
-* módulos bem definidos;
-* responsabilidades claras;
-* baixo acoplamento;
-* facilidade de manutenção;
-* baixo volume de boilerplate.
+A documentação oficial representa o núcleo da aplicação por meio de **Casos de Uso** e **Entidades de Domínio**, conectado aos adaptadores por portas de entrada e saída. 
 
 ---
 
 ## 20. Persistência
 
-A persistência deverá utilizar um banco relacional.
+A persistência utilizará **PostgreSQL** como banco de dados relacional.
 
-### Recomendação
+O acesso será realizado utilizando:
 
-**PostgreSQL + PostGIS**
+* Spring Data JPA;
+* Hibernate.
 
-O banco será responsável por armazenar:
+A arquitetura prevê adaptadores de saída responsáveis pela comunicação entre o núcleo da aplicação e o banco de dados. 
+
+Dados principais envolvidos no MVP:
 
 * ocorrências;
 * envolvidos;
 * viaturas;
 * coordenadas;
 * despachos;
-* status das ocorrências.
+* estados das ocorrências;
+* registros necessários à auditoria.
 
-As informações geográficas deverão permitir consultas de distância entre ocorrência e viatura.
+### 20.1 Dados geográficos
 
-### 20.1 Estratégia para GeoJSON
+Os dados geográficos serão utilizados para:
 
-GeoJSON será utilizado principalmente para comunicação com o frontend.
-
-Fluxo:
-
-```text
-Banco
-  ↓
-Dados geográficos
-  ↓
-API
-  ↓
-GeoJSON
-  ↓
-Mapa
-```
+* armazenar posições;
+* representar localizações;
+* calcular distâncias;
+* apoiar o despacho tático.
 
 ---
 
 ## 21. Autenticação e Autorização
 
-Não será implementado um mecanismo real de autenticação neste MVP.
+A Documentação de Engenharia define controle de acesso baseado em papéis (**RBAC**).
 
-A seleção do perfil será feita diretamente pela interface.
+No MVP, os perfis principais serão:
+
+* Agente;
+* Delegado;
+* Operador da Central.
+
+A autenticação deverá impedir que usuários executem operações incompatíveis com seu papel.
 
 Exemplo:
 
 ```text
-[ Entrar como Agente ]
+Agente
+  → Registrar ocorrência
 
-[ Entrar como Delegado ]
+Delegado
+  → Revisar e validar ocorrência
 
-[ Entrar como Operador ]
+Operador
+  → Monitorar viaturas
+  → Realizar despacho
 ```
 
-Ao selecionar um perfil, a interface carregará a visão correspondente.
-
-Essa seleção terá apenas finalidade de simulação.
-
-Não haverá:
-
-* JWT;
-* refresh token;
-* validação de credenciais;
-* autorização real no backend;
-* integração com provedor de identidade.
-
-O objetivo é permitir demonstrar o fluxo entre os diferentes atores sem investir tempo em infraestrutura de autenticação que não é necessária para validar a hipótese principal do MVP.
+O RNF02 estabelece controle de acesso baseado em papéis, e os casos de uso do MVP utilizam essas permissões como pré-condições. 
 
 ---
 
 ## 22. Máquina de Estados da Ocorrência
 
-A máquina de estados não será modelada como uma estrutura formal separada.
+A ocorrência deverá possuir estados que representem o fluxo operacional.
 
-O status será representado diretamente por um campo `ENUM` na tabela de ocorrência.
-
-Exemplo:
-
-```sql
-status ENUM(
-    'AGUARDANDO_REVISAO',
-    'EM_CORRECAO',
-    'VALIDADA',
-    'EM_ATENDIMENTO',
-    'FINALIZADA'
-)
-```
-
-Fluxo básico:
+Estados previstos na Documentação de Engenharia:
 
 ```text
-AGUARDANDO_REVISAO
-        │
-        ├──► EM_CORRECAO
-        │
-        ▼
-     VALIDADA
-        │
-        ▼
-   EM_ATENDIMENTO
-        │
-        ▼
-     FINALIZADA
+Rascunho
+    ↓
+Aguardando Revisão
+    ↓
+Validada
+    ↓
+Em Despacho
+    ↓
+Concluída
 ```
 
-A definição exata dos valores poderá ser ajustada durante a implementação.
+Também existe a possibilidade de rejeição ou retorno para correção durante a revisão:
+
+```text
+Aguardando Revisão
+        │
+        ├──► Validada
+        │
+        └──► Rejeitada / Em Correção
+```
+
+O caso de uso de validação define que a ocorrência pode ser validada ou rejeitada com justificativa. 
+
+O modelo definitivo das transições deverá permanecer consistente com os casos de uso e diagramas de sequência do projeto.
 
 ---
 
 ## 23. API REST
 
-REST será utilizado para as operações de negócio.
+REST será utilizado para as operações de negócio realizadas pelo frontend.
 
-Endpoints iniciais:
+Endpoints iniciais previstos para o fluxo do MVP:
 
 ```http
 POST   /occurrences
@@ -758,17 +846,15 @@ POST   /dispatches
 GET    /dispatches
 ```
 
-Esses endpoints representam uma proposta inicial.
-
-Os contratos definitivos serão definidos conforme o desenvolvimento.
+Os contratos definitivos poderão ser refinados durante a implementação, mantendo compatibilidade com os casos de uso.
 
 ---
 
 ## 24. WebSocket
 
-WebSocket será utilizado principalmente para atualização das posições das viaturas.
+WebSockets serão utilizados para comunicação em tempo real entre backend, simulador e frontend.
 
-Eventos iniciais:
+Eventos iniciais previstos:
 
 ```text
 vehicle.position.updated
@@ -789,63 +875,77 @@ Exemplo:
 }
 ```
 
-O contrato definitivo poderá ser ajustado durante a implementação.
+A comunicação utilizará WebSockets com **STOMP/SockJS**, conforme definido na stack tecnológica do projeto. 
 
 ---
 
 ## 25. Fluxo de Comunicação em Tempo Real
 
 ```text
-┌───────────────┐
-│ GPS Simulator │
-└───────┬───────┘
+┌────────────────┐
+│ Simulador GPS  │
+└───────┬────────┘
         │
-        │ posição
+        │ Coordenada
         ▼
-┌───────────────┐
-│ NestJS        │
-│ WebSocket     │
-└───────┬───────┘
-        │
-        │ evento
-        ▼
-┌───────────────┐
-│ Frontend      │
-│ WebSocket     │
-└───────┬───────┘
+┌────────────────┐
+│ Adaptador      │
+│ WebSocket      │
+└───────┬────────┘
         │
         ▼
-┌───────────────┐
-│ Mapa          │
-│ Atualizado    │
-└───────────────┘
+┌────────────────┐
+│ Núcleo da      │
+│ Aplicação      │
+└───────┬────────┘
+        │
+        │ Evento
+        ▼
+┌────────────────┐
+│ WebSocket      │
+│ STOMP/SockJS   │
+└───────┬────────┘
+        │
+        ▼
+┌────────────────┐
+│ Frontend       │
+└───────┬────────┘
+        │
+        ▼
+┌────────────────┐
+│ Mapa Leaflet   │
+└────────────────┘
 ```
 
-O principal critério é que uma alteração de posição no simulador seja refletida no mapa sem recarregar a página.
+O principal objetivo é garantir que uma nova coordenada recebida seja refletida no mapa sem necessidade de recarregar a página.
 
 ---
 
 ## 26. Cálculo de Proximidade
 
-O sistema deverá identificar as viaturas disponíveis mais próximas da ocorrência.
+O sistema deverá identificar as viaturas mais próximas da ocorrência.
 
 Fluxo:
 
 ```text
-Coordenada da ocorrência
+Localização da ocorrência
           ↓
-Coordenadas das viaturas
+Localização das viaturas
           ↓
-Consulta de distância
+Cálculo da distância
           ↓
 Ordenação
           ↓
-Sugestões para o operador
+Sugestões ao Operador
 ```
 
-A implementação deverá utilizar os recursos geográficos do banco.
+A Documentação de Engenharia prevê cálculo de proximidade utilizando algoritmo **Euclidiano ou Haversine**, com suporte dos dados geográficos disponíveis. 
 
-A regra deve permanecer simples neste primeiro ciclo: **quanto menor a distância, maior a prioridade da sugestão**.
+A regra principal será:
+
+> **quanto menor a distância até a ocorrência, maior a prioridade da viatura na sugestão.**
+
+O sistema deverá considerar apenas viaturas elegíveis para despacho.
 
 ---
 
@@ -855,23 +955,23 @@ A regra deve permanecer simples neste primeiro ciclo: **quanto menor a distânci
 
 O MVP deverá permitir:
 
-* preencher o formulário;
-* validar campos obrigatórios;
-* enviar os dados para a API;
-* salvar a ocorrência no banco;
+* registrar uma ocorrência;
+* persistir os dados;
+* manter a integridade dos envolvidos;
 * gerar protocolo;
-* visualizar a ocorrência registrada.
+* armazenar os dados necessários à ocorrência.
 
 ### RF04 — Aprovação e Revisão
 
 O MVP deverá permitir:
 
-* visualizar ocorrências pendentes;
+* listar ocorrências pendentes;
 * selecionar uma ocorrência;
-* validar a ocorrência;
-* solicitar correção;
-* alterar o status;
-* retornar a ocorrência ao fluxo do Agente.
+* revisar suas informações;
+* validar;
+* rejeitar ou solicitar correção;
+* atualizar o status;
+* liberar a ocorrência validada para o fluxo tático.
 
 ### RF02 — Monitoramento e Despacho
 
@@ -881,160 +981,144 @@ O MVP deverá permitir:
 * receber suas posições;
 * atualizar o mapa em tempo real;
 * identificar viaturas disponíveis;
-* ordenar viaturas por proximidade;
-* realizar despacho;
-* alterar o status da ocorrência.
+* calcular proximidade;
+* selecionar uma viatura;
+* emitir uma ordem de despacho;
+* alterar os estados correspondentes.
+
+A Documentação de Engenharia estabelece como critérios de validação do MVP a persistência da ocorrência, controle da validação pelo Delegado, atualização do mapa, tratamento de falha de GPS e registro do despacho. 
 
 ---
 
-## 28. Critérios Técnicos do MVP
+## 28. Requisitos Não Funcionais do MVP
 
-### CT01 — Tempo Real
+Os requisitos não funcionais originais permanecem aplicáveis ao sistema, porém seu atendimento no MVP estará concentrado nas necessidades do primeiro fluxo.
 
-As posições das viaturas devem ser refletidas no frontend sem recarregamento manual da página.
+| Requisito                                        | Aplicação no MVP                                                                                   |
+| :----------------------------------------------- | :------------------------------------------------------------------------------------------------- |
+| **RNF01 — Desempenho e Tempo Real**              | Atualização das posições das viaturas por WebSocket e visualização no mapa sem recarregamento.     |
+| **RNF02 — Proteção e Controle de Acesso**        | Controle de acesso por perfil para as operações de Agente, Delegado e Operador.                    |
+| **RNF03 — Segurança, Imutabilidade e Auditoria** | Registro das operações sensíveis e proteção das operações definidas pela arquitetura.              |
+| **RNF04 — Confiabilidade e Tolerância a Falhas** | Tratamento de falhas de GPS e utilização da última posição conhecida conforme definido no projeto. |
+| **RNF05 — Manutenibilidade e Desacoplamento**    | Aplicação da Arquitetura Hexagonal para separar domínio, aplicação, portas e adaptadores.          |
 
-### CT02 — Simplicidade
-
-A implementação deverá evitar componentes e infraestrutura que não sejam necessários para o fluxo principal.
-
-### CT03 — Confiabilidade Básica
-
-Erros de comunicação ou persistência devem resultar em mensagens claras para o usuário.
-
-### CT04 — Manutenibilidade
-
-Os módulos devem possuir responsabilidades claras e baixo acoplamento.
-
-### CT05 — Desenvolvimento Incremental
-
-A estrutura deve permitir que os requisitos futuros sejam adicionados sem necessidade de reescrever todo o MVP.
-
-### 28.1 Relação com os Requisitos Não Funcionais Originais
-
-Os critérios técnicos definidos para o MVP complementam, mas não substituem,
-os requisitos não funcionais definidos originalmente para o SGOPI Sentinela.
-
-| Requisito | Atendimento no MVP | Justificativa |
-| :-------- | :----------------- | :------------ |
-| **RNF01 — Desempenho e Tempo Real** | Parcial | O MVP contempla atualização em tempo real das posições simuladas das viaturas e do mapa. |
-| **RNF02 — Proteção e Controle de Acesso** | Parcial | Os perfis de Agente, Delegado e Operador serão simulados na interface, sem autenticação e autorização reais no backend. |
-| **RNF03 — Segurança e Auditoria** | Adiado | Não será implementado um mecanismo específico de auditoria neste MVP; serão utilizados apenas logs básicos da aplicação. |
-| **RNF04 — Confiabilidade e Tolerância a Falhas** | Parcial | O MVP prevê tratamento simplificado da falha de GPS, utilizando a última posição conhecida e impedindo o despacho automático baseado em informação desatualizada. |
-| **RNF05 — Manutenibilidade e Desacoplamento** | Atendido no escopo do MVP| A organização modular e a aplicação simplificada da Arquitetura Hexagonal buscam manter responsabilidades claras e baixo acoplamento. |
+Os cinco RNFs estão definidos na especificação oficial do sistema. 
 
 ---
 
 ## 29. Estratégia de Testes
 
-A validação será concentrada no fluxo principal.
+A estratégia de testes deverá validar principalmente os fluxos do MVP.
 
 ### Testes unitários
 
-Validar principalmente:
+Devem validar:
 
-* regras de ocorrência;
-* mudança de status;
-* seleção de viaturas;
+* regras relacionadas às ocorrências;
+* mudança de estados;
+* validações;
 * cálculo de proximidade;
 * regras de despacho.
 
 ### Testes de integração
 
-Validar:
+Devem validar a comunicação entre:
 
 ```text
-Formulário
-    ↓
 API
-    ↓
+ ↓
+Aplicação
+ ↓
+Persistência
+ ↓
 Banco
 ```
 
 e:
 
 ```text
-Simulador
-    ↓
+Simulador GPS
+ ↓
 WebSocket
-    ↓
+ ↓
+Backend
+ ↓
+WebSocket
+ ↓
 Frontend
 ```
 
 ### Teste ponta a ponta
 
-Executar:
+O cenário principal será:
 
 ```text
 Registrar ocorrência
        ↓
-Salvar no banco
+Persistir
        ↓
 Revisar
        ↓
 Validar
        ↓
-Exibir na Central
+Visualizar na Central
        ↓
 Receber coordenadas
        ↓
 Atualizar mapa
+       ↓
+Calcular proximidade
        ↓
 Selecionar viatura
        ↓
 Despachar
 ```
 
-Esse será o principal teste de aceitação do MVP.
-
 ---
 
 ## 30. Métricas de Validação
 
-As principais métricas serão:
-
 ### 30.1 Persistência
 
-Verificar se os dados preenchidos no formulário chegam corretamente ao banco.
+Verificar se os dados informados no formulário são armazenados corretamente.
 
-### 30.2 Tempo de fluxo
+### 30.2 Fluxo de revisão
 
-Medir o tempo entre:
+Verificar se a ocorrência percorre corretamente:
 
 ```text
 Registro
+    ↓
+Aguardando Revisão
     ↓
 Validação
 ```
 
 ### 30.3 Latência em tempo real
 
-Medir:
+Medir o intervalo entre:
 
 ```text
 Coordenada gerada
       ↓
-Coordenada exibida no mapa
+Coordenada exibida
 ```
 
-### 30.4 Conclusão do fluxo
+A Documentação de Engenharia utiliza como referência uma atualização inferior a **1 segundo** para o mapa. 
 
-Verificar o percentual de execuções que conseguem concluir:
+### 30.4 Despacho
 
-```text
-Registro
-→ Revisão
-→ Validação
-→ Monitoramento
-→ Despacho
-```
+Verificar se uma ocorrência validada consegue chegar até a etapa de despacho.
 
-sem intervenção técnica.
+### 30.5 Conclusão do fluxo
+
+Verificar se o fluxo ponta a ponta pode ser concluído sem intervenção técnica.
 
 ---
 
 ## 31. Dados de Demonstração
 
-Os dados utilizados no MVP poderão ser simulados.
+Serão utilizados dados simulados para permitir testes e demonstração.
 
 ### Viaturas
 
@@ -1049,113 +1133,169 @@ VTR-004
 
 ### Ocorrências
 
-Deverão existir dados suficientes para demonstrar:
+Deverão existir registros representando diferentes situações:
 
-* ocorrência aguardando revisão;
-* ocorrência em correção;
-* ocorrência validada;
-* ocorrência pronta para despacho;
-* ocorrência em atendimento.
+* aguardando revisão;
+* validada;
+* rejeitada ou em correção;
+* pronta para despacho;
+* em atendimento.
 
-A quantidade definitiva de registros permanece como decisão de implementação.
+### Coordenadas
+
+As viaturas deverão possuir posições simuladas suficientes para demonstrar:
+
+* movimentação;
+* atualização em tempo real;
+* cálculo de proximidade;
+* seleção de uma unidade para despacho.
 
 ---
 
 ## 32. Escopo Técnico da Primeira Iteração
 
-A primeira implementação deverá concentrar-se apenas nestes componentes:
+A primeira iteração deverá concentrar-se nos componentes necessários para sustentar o fluxo principal:
 
 ```text
-                 SGOPI MVP
-                     │
-       ┌─────────────┼─────────────┐
-       │             │             │
-       ▼             ▼             ▼
- Ocorrências      Revisão      Despacho
-       │             │             │
-       └─────────────┼─────────────┘
-                     │
-                     ▼
-              Banco Relacional
-                     │
-                     ▼
-                WebSocket/GPS
-                     │
-                     ▼
-                    Mapa
+                    SGOPI MVP
+                        │
+        ┌───────────────┼───────────────┐
+        │               │               │
+        ▼               ▼               ▼
+    Ocorrências      Revisão         Despacho
+        │               │               │
+        └───────────────┼───────────────┘
+                        │
+                        ▼
+                 Núcleo da Aplicação
+                        │
+             ┌──────────┴──────────┐
+             ▼                     ▼
+      PostgreSQL/JPA          WebSocket
+             │                     │
+             ▼                     ▼
+         Dados                 GPS Simulado
+       persistidos                  │
+                                    ▼
+                                  Mapa
 ```
 
-O fluxo de dados deve ser o centro da implementação.
+O foco da primeira implementação é validar a integração entre:
+
+```text
+Ocorrência
+   ↓
+Revisão
+   ↓
+Despacho
+   ↓
+Telemetria
+   ↓
+Mapa
+```
 
 ---
 
 ## 33. O que não deve ser feito agora
 
-Para preservar a velocidade do MVP, não deverão ser implementados neste ciclo:
+Para preservar o foco do MVP, não deverão ser implementados neste ciclo os módulos completos:
 
 ### RF03 — Inventário de Apreensões
 
-Não implementar cadeia de custódia, auto de apreensão ou assinatura digital.
+Fora do MVP:
+
+* cadeia de custódia completa;
+* auto de apreensão;
+* fluxos periciais relacionados;
+* demais recursos específicos do módulo.
 
 ### RF05 — Inteligência Criminal
 
-Não implementar manchas criminais, análise de reincidência ou alertas automáticos.
+Fora do MVP:
 
-### RF07 — Laudos Periciais
-
-Não implementar integração com perícia, assinatura ou versionamento de laudos.
+* manchas criminais;
+* análise de reincidência;
+* alertas automáticos de criticidade.
 
 ### RF06 — Inquéritos
 
-Não implementar agrupamento e análise automática de ocorrências.
+Fora do MVP:
 
-### RF08 — Autenticação de Documentos
+* agrupamento de ocorrências;
+* identificação automática de conexões;
+* análise de padrões entre casos.
 
-Não implementar portal público ou validação por chave de segurança.
+### RF07 — Laudos Periciais
+
+Fora do MVP:
+
+* fluxo completo de perícia;
+* anexação de laudos periciais;
+* validação completa de assinatura pericial.
+
+### RF08 — Autenticação Pública de Documentos
+
+Fora do MVP:
+
+* portal público;
+* consulta pública;
+* QR Code para validação pública.
 
 ### RF09 — Medidas Protetivas
 
-Não implementar monitoramento de medidas e alertas.
+Fora do MVP:
+
+* monitoramento de medidas;
+* alertas de vencimento;
+* controle completo de restrições.
 
 ### RF10 — Comunicação Interagências
 
-Não implementar comunicação entre departamentos.
+Fora do MVP:
 
-Também não deverão ser adicionados neste ciclo:
+* troca formal de mensagens entre departamentos;
+* comunicação entre diferentes órgãos;
+* infraestrutura específica para esse módulo.
+
+### Complexidade adicional
+
+Também não faz parte do primeiro ciclo introduzir tecnologias ou estruturas que não sejam necessárias para o fluxo definido, como:
 
 * microserviços;
-* Kafka;
-* RabbitMQ;
-* autenticação real;
-* JWT;
-* armazenamento de arquivos;
-* infraestrutura específica de observabilidade;
-* mecanismos complexos de auditoria;
-* DDD formal;
-* camadas excessivamente abstratas.
+* infraestrutura distribuída de mensageria;
+* brokers adicionais;
+* integrações com GPS físico;
+* infraestrutura de mapas diferente da definida;
+* funcionalidades dos requisitos secundários.
+
+Os limites oficiais do MVP também estabelecem que comunicação interagências e inquéritos consolidados ficam fora do primeiro ciclo. 
 
 ---
 
 ## 34. Decisões Técnicas Pendentes
 
-As decisões abaixo permanecem abertas e poderão ser tomadas durante a implementação:
+As principais decisões técnicas já definidas pela Documentação de Engenharia são:
 
-| Decisão                     | Estado                                    |
-| :-------------------------- | :---------------------------------------- |
-| Backend                     | **A definir pelo grupo**                                    |
-| Linguagem                   | **A definir pelo grupo**                               |
-| Arquitetura                 | Hexagonal, aplicada de forma simplificada |
-| Estilo de aplicação         | Monólito modular                          |
-| Banco                       | PostgreSQL + PostGIS — recomendação       |
-| Frontend                    | **A definir**                             |
-| Biblioteca de mapas         | **A definir**                             |
-| ORM                         | **A definir**                             |
-| Biblioteca WebSocket        | **A definir**                             |
-| Storage                     | Não necessário para o MVP                 |
-| Autenticação                | Mock de interface                         |
-| GPS                         | Simulado                                  |
-| Quantidade de viaturas      | **A definir**                             |
-| Formato final dos contratos | **A definir**                             |
+| Decisão                        | Definição                                    |
+| :----------------------------- | :------------------------------------------- |
+| **Backend**                    | Java 21+ / Spring Boot 3                     |
+| **Linguagem**                  | Java                                         |
+| **Arquitetura**                | Arquitetura Hexagonal                        |
+| **Padrão arquitetural**        | Ports & Adapters                             |
+| **Build**                      | Maven ou Gradle                              |
+| **Banco**                      | PostgreSQL                                   |
+| **Persistência**               | Spring Data JPA / Hibernate                  |
+| **Frontend / Mapa**            | Leaflet / OpenStreetMap                      |
+| **Comunicação em tempo real**  | WebSockets / STOMP / SockJS                  |
+| **Simulador GPS**              | Script independente, podendo utilizar Python |
+| **Autenticação**               | Controle de acesso baseado em papéis         |
+| **GPS real**                   | Fora do MVP                                  |
+| **Comunicação interagências**  | Fora do MVP                                  |
+| **PDF com carimbo ICP-Brasil** | Fora do MVP                                  |
+
+A stack tecnológica está formalmente especificada na Documentação de Engenharia. 
+
+As decisões ainda não detalhadas, como contratos finais de determinados serviços, deverão ser registradas conforme forem definidas durante a implementação.
 
 ---
 
@@ -1163,67 +1303,73 @@ As decisões abaixo permanecem abertas e poderão ser tomadas durante a implemen
 
 ### Risco 1 — Escopo excessivo
 
-A implementação dos requisitos secundários pode consumir o tempo necessário para validar o MVP.
+A implementação de requisitos secundários pode comprometer o tempo destinado à validação do MVP.
 
-**Mitigação:** manter o foco exclusivo nos RF01, RF04 e RF02.
+**Mitigação:** manter o foco em RF01, RF04 e RF02.
 
-### Risco 2 — Overengineering
+### Risco 2 — Complexidade arquitetural
 
-A introdução de microserviços, mensageria e camadas excessivas pode aumentar a complexidade sem gerar valor para a primeira validação.
+A aplicação de abstrações excessivas pode aumentar a complexidade sem contribuir para o objetivo da primeira versão.
 
-**Mitigação:** utilizar uma aplicação NestJS modular e direta.
+**Mitigação:** utilizar a Arquitetura Hexagonal de forma coerente com o projeto, mantendo as responsabilidades bem definidas.
 
-### Risco 3 — WebSocket excessivamente complexo
+### Risco 3 — Comunicação em tempo real
 
-Adicionar infraestrutura de mensageria antes de validar o fluxo básico de coordenadas pode dificultar a implementação.
+Uma implementação inadequada dos WebSockets pode comprometer a atualização do mapa.
 
-**Mitigação:** utilizar WebSocket diretamente entre simulador, backend e frontend.
+**Mitigação:** manter o fluxo de telemetria simples e utilizar a tecnologia definida na stack.
 
-### Risco 4 — Mistura de responsabilidades
+### Risco 4 — Dados GPS desatualizados
 
-Regras de negócio diretamente acopladas ao frontend, banco ou WebSocket podem dificultar a evolução.
+Uma posição antiga pode produzir uma sugestão incorreta de viatura.
 
-**Mitigação:** manter as regras principais nos serviços do backend e tratar WebSocket como mecanismo de comunicação.
+**Mitigação:** identificar coordenadas desatualizadas e aplicar o comportamento de contingência definido no RNF04.
+
+### Risco 5 — Acoplamento tecnológico
+
+A dependência direta do domínio em Spring, JPA ou tecnologias externas pode dificultar a evolução.
+
+**Mitigação:** manter o núcleo de domínio isolado por meio de portas e adaptadores.
 
 ---
 
 ## 36. Critério de Conclusão do MVP
 
-O MVP será considerado concluído quando for possível executar a seguinte demonstração de ponta a ponta:
+O MVP será considerado concluído quando for possível realizar a seguinte demonstração ponta a ponta:
 
 ```text
-1. Entrar como Agente
+1. Agente acessa o sistema
         ↓
-2. Preencher ocorrência
+2. Registra uma ocorrência
         ↓
-3. Enviar formulário
+3. Sistema persiste os dados
         ↓
-4. Salvar no banco
+4. Ocorrência recebe protocolo
         ↓
-5. Gerar protocolo
+5. Delegado acessa a fila
         ↓
-6. Entrar como Delegado
+6. Delegado revisa a ocorrência
         ↓
-7. Revisar ocorrência
+7. Delegado valida a ocorrência
         ↓
-8. Validar ocorrência
+8. Operador acessa o painel tático
         ↓
-9. Entrar como Operador
+9. Viaturas enviam coordenadas
         ↓
-10. Visualizar ocorrência
+10. Mapa recebe atualizações em tempo real
         ↓
-11. Receber coordenadas das viaturas
+11. Sistema calcula as viaturas mais próximas
         ↓
-12. Atualizar mapa em tempo real
+12. Operador seleciona uma viatura
         ↓
-13. Identificar viatura mais próxima
+13. Sistema gera o despacho
         ↓
-14. Realizar despacho
+14. Viatura assume "Em Deslocamento"
         ↓
-15. Atualizar status da ocorrência
+15. Ocorrência assume "Em Atendimento"
 ```
 
-Esse fluxo representa o **walking skeleton** do MVP.
+Esse fluxo representa o **walking skeleton do MVP**.
 
 ---
 
@@ -1234,16 +1380,22 @@ Após a validação do MVP, os demais requisitos poderão ser incorporados de fo
 ```text
 MVP
  │
- ├── RF03 → Apreensões
- ├── RF07 → Laudos
- ├── RF05 → Inteligência
+ ├── RF03 → Inventário de Apreensões
+ │
+ ├── RF05 → Inteligência Criminal
+ │
+ ├── RF07 → Laudos Periciais
+ │
  ├── RF06 → Inquéritos
+ │
+ ├── RF08 → Autenticação Pública de Documentos
+ │
  ├── RF09 → Medidas Protetivas
- ├── RF08 → Autenticação Pública
+ │
  └── RF10 → Comunicação Interagências
 ```
 
-A ordem de implementação poderá ser revisada após a avaliação dos resultados do MVP.
+A ordem de implementação poderá ser revisada conforme os resultados obtidos com o MVP.
 
 ---
 
@@ -1252,58 +1404,108 @@ A ordem de implementação poderá ser revisada após a avaliação dos resultad
 A primeira versão deverá seguir a seguinte estratégia:
 
 ```text
-                SGOPI
-                  │
-                  ▼
-          NestJS + TypeScript
-                  │
-                  ▼
-         Monólito Modular
-                  │
-       ┌──────────┼──────────┐
-       ▼          ▼          ▼
- Ocorrências   Revisão   Despacho
-       │          │          │
-       └──────────┼──────────┘
-                  │
-                  ▼
-        PostgreSQL + PostGIS
-                  │
-                  ▼
-           WebSocket + GPS
-                  │
-                  ▼
-                 Mapa
+                    SGOPI
+                      │
+                      ▼
+                 Java 21+
+                      │
+                      ▼
+                Spring Boot 3
+                      │
+                      ▼
+             Arquitetura Hexagonal
+                      │
+          ┌───────────┼───────────┐
+          ▼           ▼           ▼
+     Ocorrências    Revisão    Despacho
+          │           │           │
+          └───────────┼───────────┘
+                      │
+                      ▼
+              PostgreSQL + JPA
+                      │
+                      ▼
+             WebSocket STOMP/SockJS
+                      │
+                      ▼
+              GPS Simulado
+                      │
+                      ▼
+             Leaflet / OpenStreetMap
 ```
 
-O princípio central do MVP será:
-
-> **fazer o dado fluir corretamente antes de adicionar complexidade.**
-
-O primeiro objetivo é demonstrar:
+### Prioridade funcional
 
 ```text
-Formulário
-    ↓
-API
-    ↓
-Banco
-    ↓
-Regra de negócio
-    ↓
-WebSocket
-    ↓
-Mapa em tempo real
+RF01 → Gestão de Ocorrência
+        ↓
+RF04 → Aprovação e Revisão
+        ↓
+RF02 → Monitoramento e Despacho
 ```
 
-Toda decisão técnica deverá ser avaliada com base nessa finalidade.
+### Prioridade técnica
+
+```text
+Registro
+    ↓
+Persistência
+    ↓
+Revisão
+    ↓
+Validação
+    ↓
+Telemetria
+    ↓
+Mapa
+    ↓
+Proximidade
+    ↓
+Despacho
+```
+
+### Princípio central
+
+> **Validar primeiro o fluxo principal do sistema e evoluir a solução incrementalmente.**
 
 ---
 
 ## 39. Status do Documento
 
-Este documento representa a **versão inicial do planejamento técnico do MVP**.
+Este documento representa o **planejamento do MVP do SGOPI Sentinela na Wiki**, alinhado à **Documentação de Engenharia de Software oficial do projeto**.
 
-As demais seções detalham o escopo necessário para iniciar o desenvolvimento com foco em velocidade, simplicidade e validação do fluxo principal.
+Ele define:
 
-As decisões que ainda não foram definidas permanecem explicitamente identificadas como pendentes e poderão ser refinadas durante a implementação.
+* o escopo funcional do MVP;
+* a matriz de priorização;
+* o fluxo principal;
+* os atores envolvidos;
+* a estratégia arquitetural;
+* a stack tecnológica;
+* a persistência;
+* a comunicação em tempo real;
+* o monitoramento de viaturas;
+* o despacho tático;
+* os critérios de aceite;
+* a estratégia de testes;
+* as métricas de validação;
+* os riscos;
+* os limites da primeira versão;
+* as funcionalidades previstas para evolução.
+
+A fonte oficial das decisões arquiteturais, requisitos e modelagem permanece sendo a **Documentação de Engenharia de Software**.
+
+Este planejamento deve ser atualizado sempre que houver uma alteração formal de escopo ou de decisão técnica na documentação oficial do projeto.
+
+
+
+### Uma observação importante
+
+Nesta versão eu **não mantive a ideia de “mock de autenticação” nem troquei a stack para NestJS**, porque isso estaria contradizendo a documentação oficial que você determinou como base. A Engenharia define Java/Spring Boot, JPA/Hibernate e WebSocket STOMP/SockJS. :contentReference[oaicite:25]{index=25}
+
+Também mantive **autenticação/RBAC e auditoria** no planejamento, porque a documentação de engenharia efetivamente os utiliza nos requisitos e casos de uso; por exemplo, o UC04 exige perfil formal de Delegado, registra auditoria e prevê assinatura do ato de validação. :contentReference[oaicite:26]{index=26}
+
+Há, porém, uma **inconsistência interna que permanece na própria `DOCUMENTACAO_DE_ENGENHARIA.md`**: ela define no escopo do MVP uma máquina `Rascunho → Aguardando Revisão → Validada/Rejeitada → Em Despacho → Concluída`, enquanto outros trechos dos casos de uso detalham `Em Correção`, `Em Deslocamento` e `Em Atendimento`. :contentReference[oaicite:27]{index=27} :contentReference[oaicite:28]{index=28} Isso **não deve ser resolvido somente na Wiki**; o ideal é posteriormente padronizar a máquina de estados no documento oficial e nos diagramas UML.
+
+Prefere que o próximo passo seja **:contentReference[oaicite:29]{index=29}** ou **:contentReference[oaicite:30]{index=30}**?
+
