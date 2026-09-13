@@ -64,3 +64,11 @@ Estruturado dentro do diagrama de pacotes, refletindo os componentes de software
 Mapeamento da distribuição de servidores, nós de mensageria, banco de dados e dispositivos clientes:
 
 ![Diagrama de Implantação](images/diagrama-implantacao-arquitetura-hexagonal.png)
+
+---
+
+## 7. Mapeamento Relacional e Esquema de Banco de Dados
+
+Esquema físico do banco de dados relacional (PostgreSQL), detalhando tabelas, colunas, tipos, chaves primárias e estrangeiras:
+
+![Mapeamento Relacional](images/mapeamento-relacional.png)
