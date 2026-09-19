@@ -39,9 +39,18 @@ O Diagrama de Pacotes abaixo formaliza a organização estrutural do código-fon
   * *Controllers REST / Web:* Recebem requisições HTTP e direcionam para os casos de uso.
   * *WebSockets:* Atualização reativa em tempo real das posições das viaturas e alertas no painel tático.
 * **Adaptadores Secundários / Saída (`adapters/outbound`):**
-  * *DAOs / Repositórios:* Implementação da persistência de dados em banco relacional (PostgreSQL).
+  * *DAOs / Repositórios:* Implementação da persistência de dados em banco relacional (PostgreSQL via SQLAlchemy 2.0 async).
   * *Adaptador Geolocalização / Mapas:* Consumo de serviços de mapas externos (OpenStreetMap/Leaflet) e cálculo de distâncias em tempo real.
   * *Adaptador de Assinatura e Documentos:* Geração de PDFs com chave de validação pública e assinatura digital.
+
+### 4.4. Stack Tecnológica e Ferramentas
+
+* **Linguagem e Framework Base (Backend):** **Python** aliado ao **FastAPI** para criação das APIs e gerenciamento das conexões WebSocket.
+* **Gestão de Dependências e Execução:** **uv** para instalação rápida e padronização do ambiente de desenvolvimento.
+* **Persistência de Dados:** **PostgreSQL 16** como banco de dados relacional, utilizando **SQLAlchemy 2.0 (async)** para mapeamento objeto-relacional e **Alembic** para versionamento de migrações de esquema.
+* **Interface Gráfica (Frontend):** **JavaScript/TypeScript** com **React** e **Vite**.
+  * *Painel Tático:* Renderização e interação com o mapa utilizando a biblioteca **Leaflet**, conectada aos tiles do **OpenStreetMap**.
+  * *Comunicação em Tempo Real:* **WebSockets nativos do FastAPI** para atualização reativa das viaturas e ordens de serviço sem recarregamento de página.
 
 ---
 
@@ -69,6 +78,21 @@ Mapeamento da distribuição de servidores, nós de mensageria, banco de dados e
 
 ## 7. Mapeamento Relacional e Esquema de Banco de Dados
 
-Esquema físico do banco de dados relacional (PostgreSQL), detalhando tabelas, colunas, tipos, chaves primárias e estrangeiras:
+O diagrama abaixo representa a **modelagem conceitual relacional** elaborada originalmente na disciplina de Análise e Projeto de Software (APS), cobrindo o ecossistema policial corporativo completo (~28 tabelas):
 
 ![Mapeamento Relacional](images/mapeamento-relacional.png)
+
+### 7.1 Esquema Físico do MVP (PostgreSQL 16 / SQLAlchemy 2.0 async)
+
+Para o software executável implementado, o esquema físico é consolidado em **11 tabelas relacionais**:
+1. `usuarios` — Operadores do sistema com RBAC (`AGENTE`, `DELEGADO`, `OPERADOR_CENTRAL`) via Single Table Inheritance.
+2. `ocorrencias` — Registro central com UUIDv4, protocolo oficial `SGOPI-AAAA-NNNNNN`, hash SHA-256 e lock otimista (`versao`).
+3. `envolvidos` — Vítimas, testemunhas e suspeitos vinculados univocamente à ocorrência.
+4. `tipificacoes_penais` — Artigos da legislação penal associados à ocorrência.
+5. `historico_status_ocorrencia` — Rastreabilidade temporal em tabela *append-only* (sem `UPDATE`/`DELETE`).
+6. `evidencias_digitais` — Arquivos anexados com hash SHA-256 e chave no armazenamento.
+7. `registros_auditoria` — Trilha de auditoria imutável (RNF03) de operações sensíveis.
+8. `sequencias_protocolo` — Controle de concorrência atômico para numeração sequencial anual.
+9. `viaturas` — Frota tática monitorada com coordenadas GPS e situação operacional.
+10. `ordens_despacho` — Despacho formal de viaturas (`OD-AAAA-NNNNNN`) com rastreamento de operador.
+11. `sequencias_ordem_despacho` — Gerador sequencial atômico para ordens de despacho por ano.

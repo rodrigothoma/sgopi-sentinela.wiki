@@ -2,7 +2,7 @@
 
 Esta página apresenta os **Requisitos Funcionais (RF)** e **Requisitos Não Funcionais (RNF)** do SGOPI Sentinela.
 
-Os requisitos representam as funcionalidades e os atributos de qualidade definidos para o sistema. A priorização desses requisitos e a definição de quais funcionalidades fazem parte do MVP estão descritas na página de [Planejamento do MVP](Planejamento-do-MVP).
+Os requisitos representam as funcionalidades e os atributos de qualidade definidos para o sistema. A priorização desses requisitos e a definição de quais funcionalidades fazem parte do MVP estão descritas na página de [Planejamento do MVP](Planejamento-MVP).
 
 ---
 
@@ -58,7 +58,7 @@ A priorização definida para o MVP estabelece:
 | **Could Have — Evolução futura** | **RF06, RF08 e RF09** |
 | **Won't Have — Fora do ciclo atual** | **RF10** |
 
-Os requisitos **RF01, RF04 e RF02** formam o núcleo funcional do MVP, abrangendo o registro da ocorrência, sua revisão e validação e o monitoramento/despacho tático. :contentReference[oaicite:1]{index=1}
+Os requisitos **RF01, RF04 e RF02** formam o núcleo funcional do MVP, abrangendo o registro da ocorrência, sua revisão e validação e o monitoramento/despacho tático.
 
 Os demais requisitos permanecem como funcionalidades previstas para futuras iterações do sistema.
 
@@ -86,7 +86,7 @@ Relaciona-se aos mecanismos de contingência para GPS, mapas e integrações ext
 
 ### RNF05 → Desacoplamento
 
-Direciona a adoção da **Arquitetura Hexagonal**, mantendo o núcleo de negócio independente das tecnologias utilizadas nos adaptadores. :contentReference[oaicite:2]{index=2}
+Direciona a adoção da **Arquitetura Hexagonal**, mantendo o núcleo de negócio independente das tecnologias utilizadas nos adaptadores.
 
 ---
 

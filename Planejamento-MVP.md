@@ -514,7 +514,7 @@ O principal uso será:
 * atualização do estado relacionado ao monitoramento;
 * comunicação das informações necessárias ao painel tático.
 
-A stack definida na Engenharia utiliza **WebSockets com STOMP/SockJS**. 
+A stack definida na Engenharia utiliza **WebSockets nativos do FastAPI** para emissão e consumo de eventos JSON em tempo real. 
 
 Fluxo:
 
@@ -652,23 +652,25 @@ Essa divisão está explicitamente descrita na Arquitetura de Engenharia.
 
 ### 18.1 Aplicação
 
-O sistema será implementado utilizando:
+O sistema é implementado utilizando a stack moderna definida e consolidada na Documentação de Engenharia:
 
-* **Java 21+**;
-* **Spring Boot 3**;
-* **Maven ou Gradle**;
-* **PostgreSQL**;
-* **Spring Data JPA / Hibernate**;
-* **Leaflet / OpenStreetMap**;
-* **WebSocket com STOMP/SockJS**.
+* **Python 3.13+**;
+* **FastAPI** (framework web assíncrono de alto desempenho);
+* **uv** (gerenciador moderno de dependências e ambiente de execução);
+* **PostgreSQL 16** (banco de dados relacional oficial);
+* **SQLAlchemy 2.0 (async)** (mapeamento objeto-relacional assíncrono);
+* **Alembic** (gerenciamento de migrações e versionamento de esquema);
+* **Leaflet / OpenStreetMap** (renderização do mapa tático e marcação de coordenadas);
+* **WebSockets nativos do FastAPI** (transmissão de eventos em tempo real em JSON);
+* **React + TypeScript + Vite** (frontend moderno e responsivo).
 
-Essa é a stack definida na Documentação de Engenharia. 
+Essa é a stack oficial definida na Documentação de Engenharia. 
 
 ### 18.2 Princípio arquitetural
 
-O Spring deverá ser utilizado principalmente nas camadas de infraestrutura, adaptadores e inicialização da aplicação.
+O FastAPI e o SQLAlchemy são utilizados estritamente nas camadas de infraestrutura e adaptadores (inbound HTTP/WS e outbound repositórios).
 
-O núcleo de domínio deverá permanecer desacoplado das tecnologias externas.
+O núcleo de domínio (`domain/`) e os casos de uso (`application/`) permanecem puramente em Python, 100% desacoplados de frameworks e de bibliotecas externas (com integridade garantida por testes e `lint-imports`).
 
 ### 18.3 Desenvolvimento incremental
 
@@ -688,42 +690,32 @@ Somente após o fluxo principal estar funcional deverão ser incorporados os req
 
 ## 19. Organização do Backend
 
-O backend utilizará uma organização baseada nos conceitos da Arquitetura Hexagonal.
+O backend utiliza uma organização rigorosa baseada na Arquitetura Hexagonal (*Ports & Adapters*).
 
-Estrutura conceitual:
+Estrutura concreta:
 
 ```text
-src/
+backend/src/
 │
-├── domain/
-│   ├── entities/
-│   └── rules/
+├── domain/                  # Entidades puras e regras invariantes
+│   ├── entities/            # Ocorrencia, Viatura, Usuario, Evidencia, etc.
+│   └── exceptions/          # Exceções de domínio
 │
-├── application/
-│   └── usecases/
+├── application/             # Casos de uso da aplicação
+│   └── usecases/            # RegistrarOcorrencia, ValidarOcorrencia, DespacharViatura, etc.
 │
-├── ports/
-│   ├── inbound/
-│   └── outbound/
+├── ports/                   # Contratos de interfaces desacoplados
+│   ├── inbound/             # Interfaces dos casos de uso expostas para o mundo exterior
+│   └── outbound/            # Interfaces de persistência, GPS, mapas, auditoria e token
 │
-└── adapters/
-    ├── inbound/
-    │   ├── rest/
-    │   └── websocket/
-    │
-    └── outbound/
-        ├── persistence/
-        ├── gps/
-        ├── maps/
-        └── audit/
+└── adapters/                # Adaptadores de tecnologia
+    ├── inbound/             # Adaptadores primários
+    │   └── http/v1/         # Routers FastAPI e endpoints WebSocket
+    └── outbound/            # Adaptadores secundários
+        └── persistence/     # Repositórios SQLAlchemy e modelos relacionais das 11 tabelas
 ```
 
-Os nomes e pacotes concretos poderão ser ajustados durante a implementação, desde que preservem a separação entre:
-
-* domínio;
-* aplicação;
-* portas;
-* adaptadores.
+A integridade dessa divisão em camadas é assegurada continuamente através de contratos de arquitetura validados pelo `lint-imports`.
 
 A documentação oficial representa o núcleo da aplicação por meio de **Casos de Uso** e **Entidades de Domínio**, conectado aos adaptadores por portas de entrada e saída. 
 
@@ -731,14 +723,25 @@ A documentação oficial representa o núcleo da aplicação por meio de **Casos
 
 ## 20. Persistência
 
-A persistência utilizará **PostgreSQL** como banco de dados relacional.
+A persistência utiliza **PostgreSQL 16** como banco de dados relacional oficial, com suporte portável a **SQLite em memória/arquivo** para testes automatizados rápidos.
 
-O acesso será realizado utilizando:
+O acesso e o versionamento são realizados utilizando:
 
-* Spring Data JPA;
-* Hibernate.
+* **SQLAlchemy 2.0 (async)**;
+* **Alembic** (migrações declarativas e versionadas).
 
-A arquitetura prevê adaptadores de saída responsáveis pela comunicação entre o núcleo da aplicação e o banco de dados. 
+O esquema físico do MVP é composto por **11 tabelas relacionais**:
+1. `usuarios` (RBAC com Single Table Inheritance);
+2. `ocorrencias` (protocolo oficial `SGOPI-AAAA-NNNNNN`, hash SHA-256 e lock otimista);
+3. `envolvidos` (qualificação de partes);
+4. `tipificacoes_penais` (artigos legais);
+5. `historico_status_ocorrencia` (tabela *append-only* imutável);
+6. `evidencias_digitais` (arquivos com hash SHA-256);
+7. `registros_auditoria` (trilha de conformidade RNF03);
+8. `sequencias_protocolo` (gerador atômico de número anual);
+9. `viaturas` (frota com telemetria GPS e situação);
+10. `ordens_despacho` (`OD-AAAA-NNNNNN` com operador responsável);
+11. `sequencias_ordem_despacho` (gerador atômico de numeração de despacho). 
 
 Dados principais envolvidos no MVP:
 
@@ -875,7 +878,7 @@ Exemplo:
 }
 ```
 
-A comunicação utilizará WebSockets com **STOMP/SockJS**, conforme definido na stack tecnológica do projeto. 
+A comunicação utiliza **WebSockets nativos do FastAPI**, transmitindo mensagens JSON leves e bidirecionais entre os clientes e o servidor. 
 
 ---
 
@@ -886,29 +889,29 @@ A comunicação utilizará WebSockets com **STOMP/SockJS**, conforme definido na
 │ Simulador GPS  │
 └───────┬────────┘
         │
-        │ Coordenada
+        │ Telemetria (HTTP/WS)
         ▼
 ┌────────────────┐
 │ Adaptador      │
+│ Inbound WS     │
+└───────┬────────┘
+        │
+        ▼
+┌────────────────┐
+│ Casos de Uso / │
+│ Domínio Core   │
+└───────┬────────┘
+        │
+        │ Broadcast JSON
+        ▼
+┌────────────────┐
 │ WebSocket      │
+│ FastAPI Server │
 └───────┬────────┘
         │
         ▼
 ┌────────────────┐
-│ Núcleo da      │
-│ Aplicação      │
-└───────┬────────┘
-        │
-        │ Evento
-        ▼
-┌────────────────┐
-│ WebSocket      │
-│ STOMP/SockJS   │
-└───────┬────────┘
-        │
-        ▼
-┌────────────────┐
-│ Frontend       │
+│ Frontend React │
 └───────┬────────┘
         │
         ▼
@@ -1272,26 +1275,26 @@ Os limites oficiais do MVP também estabelecem que comunicação interagências 
 
 ---
 
-## 34. Decisões Técnicas Pendentes
+## 34. Decisões Técnicas Consolidadas
 
-As principais decisões técnicas já definidas pela Documentação de Engenharia são:
+As principais decisões técnicas consolidadas pela Documentação de Engenharia e implementadas são:
 
 | Decisão                        | Definição                                    |
 | :----------------------------- | :------------------------------------------- |
-| **Backend**                    | Java 21+ / Spring Boot 3                     |
-| **Linguagem**                  | Java                                         |
+| **Backend**                    | Python 3.13+ / FastAPI                       |
+| **Linguagem**                  | Python                                       |
+| **Gerenciador de Dependências**| uv                                           |
 | **Arquitetura**                | Arquitetura Hexagonal                        |
-| **Padrão arquitetural**        | Ports & Adapters                             |
-| **Build**                      | Maven ou Gradle                              |
-| **Banco**                      | PostgreSQL                                   |
-| **Persistência**               | Spring Data JPA / Hibernate                  |
-| **Frontend / Mapa**            | Leaflet / OpenStreetMap                      |
-| **Comunicação em tempo real**  | WebSockets / STOMP / SockJS                  |
-| **Simulador GPS**              | Script independente, podendo utilizar Python |
-| **Autenticação**               | Controle de acesso baseado em papéis         |
-| **GPS real**                   | Fora do MVP                                  |
+| **Padrão arquitetural**        | Ports & Adapters com checagem via `lint-imports` |
+| **Banco de Dados**             | PostgreSQL 16 (com SQLite em memória para testes) |
+| **Persistência & Migrações**   | SQLAlchemy 2.0 (async) / Alembic             |
+| **Frontend / Mapa**            | React + TypeScript + Vite / Leaflet (OpenStreetMap) |
+| **Comunicação em tempo real**  | WebSockets nativos do FastAPI (JSON)         |
+| **Simulador GPS**              | Módulo de telemetria integrado e scripts     |
+| **Autenticação**               | JWT com controle de acesso baseado em papéis (RBAC) |
+| **GPS real físico**            | Fora do MVP (utiliza simulação de coordenadas) |
 | **Comunicação interagências**  | Fora do MVP                                  |
-| **PDF com carimbo ICP-Brasil** | Fora do MVP                                  |
+| **Assinatura ICP-Brasil**      | Fora do MVP (utiliza hash SHA-256 da narrativa) |
 
 A stack tecnológica está formalmente especificada na Documentação de Engenharia. 
 
@@ -1327,9 +1330,9 @@ Uma posição antiga pode produzir uma sugestão incorreta de viatura.
 
 ### Risco 5 — Acoplamento tecnológico
 
-A dependência direta do domínio em Spring, JPA ou tecnologias externas pode dificultar a evolução.
+A dependência direta do domínio em frameworks web, ORMs ou tecnologias externas pode dificultar a evolução.
 
-**Mitigação:** manter o núcleo de domínio isolado por meio de portas e adaptadores.
+**Mitigação:** manter o núcleo de domínio isolado por meio de portas e adaptadores, validado pelo `lint-imports`.
 
 ---
 
@@ -1399,21 +1402,21 @@ A ordem de implementação poderá ser revisada conforme os resultados obtidos c
 
 ---
 
-## 38. Resumo das Decisões para Início do Desenvolvimento
+### 38. Resumo das Decisões para Início do Desenvolvimento
 
-A primeira versão deverá seguir a seguinte estratégia:
+A primeira versão segue a seguinte estratégia técnica consolidada:
 
 ```text
                     SGOPI
                       │
                       ▼
-                 Java 21+
+                 Python 3.13+
                       │
                       ▼
-                Spring Boot 3
+                   FastAPI
                       │
                       ▼
-             Arquitetura Hexagonal
+              Arquitetura Hexagonal
                       │
           ┌───────────┼───────────┐
           ▼           ▼           ▼
@@ -1422,16 +1425,16 @@ A primeira versão deverá seguir a seguinte estratégia:
           └───────────┼───────────┘
                       │
                       ▼
-              PostgreSQL + JPA
+          PostgreSQL 16 + SQLAlchemy
                       │
                       ▼
-             WebSocket STOMP/SockJS
+             WebSockets (FastAPI)
                       │
                       ▼
-              GPS Simulado
+               GPS Simulado
                       │
                       ▼
-             Leaflet / OpenStreetMap
+           React + Leaflet (Mapas)
 ```
 
 ### Prioridade funcional
@@ -1472,40 +1475,23 @@ Despacho
 
 ## 39. Status do Documento
 
-Este documento representa o **planejamento do MVP do SGOPI Sentinela na Wiki**, alinhado à **Documentação de Engenharia de Software oficial do projeto**.
+Este documento representa o **planejamento do MVP do SGOPI Sentinela na Wiki**, rigorosamente alinhado à **Documentação de Engenharia de Software oficial do projeto** e ao código-fonte executável da aplicação.
 
 Ele define:
 
-* o escopo funcional do MVP;
-* a matriz de priorização;
-* o fluxo principal;
-* os atores envolvidos;
-* a estratégia arquitetural;
-* a stack tecnológica;
-* a persistência;
-* a comunicação em tempo real;
-* o monitoramento de viaturas;
-* o despacho tático;
-* os critérios de aceite;
-* a estratégia de testes;
-* as métricas de validação;
-* os riscos;
-* os limites da primeira versão;
-* as funcionalidades previstas para evolução.
+* o escopo funcional do MVP (RF01, RF04, RF02);
+* a matriz de priorização MoSCoW;
+* o fluxo principal ponta a ponta;
+* os atores envolvidos (Cidadão, Agente, Delegado, Operador);
+* a estratégia arquitetural hexagonal isolada;
+* a stack tecnológica (Python 3.13+, FastAPI, uv, PostgreSQL 16, SQLAlchemy 2.0 async, Alembic, React, Leaflet);
+* o esquema físico de persistência (11 tabelas);
+* a comunicação em tempo real via WebSockets nativos;
+* o monitoramento de viaturas e despacho tático com cálculo de proximidade;
+* os critérios de aceite e definição de pronto;
+* a estratégia de testes unitários e de integração com alta cobertura (≥ 80%);
+* as métricas de validação e plano de mitigação de riscos;
+* os limites da primeira versão e as frentes de evolução futura.
 
-A fonte oficial das decisões arquiteturais, requisitos e modelagem permanece sendo a **Documentação de Engenharia de Software**.
-
-Este planejamento deve ser atualizado sempre que houver uma alteração formal de escopo ou de decisão técnica na documentação oficial do projeto.
-
-
-
-### Uma observação importante
-
-Nesta versão eu **não mantive a ideia de “mock de autenticação” nem troquei a stack para NestJS**, porque isso estaria contradizendo a documentação oficial que você determinou como base. A Engenharia define Java/Spring Boot, JPA/Hibernate e WebSocket STOMP/SockJS. :contentReference[oaicite:25]{index=25}
-
-Também mantive **autenticação/RBAC e auditoria** no planejamento, porque a documentação de engenharia efetivamente os utiliza nos requisitos e casos de uso; por exemplo, o UC04 exige perfil formal de Delegado, registra auditoria e prevê assinatura do ato de validação. :contentReference[oaicite:26]{index=26}
-
-Há, porém, uma **inconsistência interna que permanece na própria `DOCUMENTACAO_DE_ENGENHARIA.md`**: ela define no escopo do MVP uma máquina `Rascunho → Aguardando Revisão → Validada/Rejeitada → Em Despacho → Concluída`, enquanto outros trechos dos casos de uso detalham `Em Correção`, `Em Deslocamento` e `Em Atendimento`. :contentReference[oaicite:27]{index=27} :contentReference[oaicite:28]{index=28} Isso **não deve ser resolvido somente na Wiki**; o ideal é posteriormente padronizar a máquina de estados no documento oficial e nos diagramas UML.
-
-Prefere que o próximo passo seja **:contentReference[oaicite:29]{index=29}** ou **:contentReference[oaicite:30]{index=30}**?
+A fonte oficial das decisões arquiteturais, requisitos e modelagem permanece sendo a **Documentação de Engenharia de Software** do repositório principal.
 
