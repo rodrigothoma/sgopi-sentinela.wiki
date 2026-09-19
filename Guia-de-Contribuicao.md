@@ -11,6 +11,7 @@ Este guia define as diretrizes oficiais de desenvolvimento, fluxo de versionamen
 4. [Diretrizes de Pull Request (PR) ](#4-diretrizes-de-pull-request-pr)
 5. [Boas Práticas na Arquitetura Hexagonal](#5-boas-práticas-na-arquitetura-hexagonal)
 6. [Critérios de Aceitação & Definição de Pronto (DoD)](#6-critérios-de-aceitação--definição-de-pronto-dod)
+7. [Diretrizes para Contribuições com IA e Agentes de Código](#7-diretrizes-para-contribuições-com-ia-e-agentes-de-código)
 
 ---
 
@@ -142,7 +143,39 @@ Uma tarefa ou requisito só é considerado **Pronto (*Done*)** quando:
 2. ✅ Todas as validações e cenários de exceção do requisito forem tratados.
 3. ✅ A branch estiver sincronizada com a `dev` e sem conflitos.
 4. ✅ O PR tiver ao menos uma revisão formal aprovada no GitHub.
-5. ✅ O merge na branch `dev` for concluído com sucesso.
+5. ✅ Os testes de unidade, integração e cobertura (`>= 80%`) passarem na esteira de CI.
+6. ✅ O `import-linter` validar 100% dos contratos hexagonais (0 quebras).
+7. ✅ O merge na branch `dev` for concluído com sucesso.
+
+---
+
+## 7. Diretrizes para Contribuições com IA e Agentes de Código
+
+No ecossistema atual de desenvolvimento, integrantes utilizam assistentes de IA (Cursor, GitHub Copilot, Antigravity, Claude Code, etc.). Para certificar que o código gerado por qualquer IA obedeça à documentação oficial e aos princípios **SOLID** e **Clean Code**:
+
+1. **Arquivos de Contexto no Repositório:**
+   * Todo agente deve ser orientado através dos arquivos versionados na raiz do repositório:
+     * [`AGENTS.md`](https://github.com/rodrigothoma/sgopi-sentinela/blob/main/AGENTS.md): Diretrizes canônicas para agentes autônomos.
+     * [`.cursorrules`](https://github.com/rodrigothoma/sgopi-sentinela/blob/main/.cursorrules): Configuração de contexto para quem desenvolve no Cursor.
+     * [`.github/copilot-instructions.md`](https://github.com/rodrigothoma/sgopi-sentinela/blob/main/.github/copilot-instructions.md): Regras consumidas pelo GitHub Copilot.
+
+2. **Fluxo Canônico de Implementação (Passo a Passo):**
+   * **1. Consultar o Diagrama:** Abra o diagrama de sequência correspondente em `docs/diagramas/sequencia/` para mapear os fluxos e assinaturas.
+   * **2. Criar ou Ajustar as Portas:** Declare interfaces abstratas (`abc.ABC`) em `src/application/ports/` (Inbound para o caso de uso; Outbound para repositórios/serviços).
+   * **3. Implementar a Regra de Negócio Pura:** Modele entidades e exceções em `src/domain/` como dataclasses puras (sem bibliotecas externas).
+   * **4. Implementar o Caso de Uso:** Em `src/application/use_cases/`, orquestre o fluxo implementando a porta inbound com o método `executar(...)`.
+   * **5. Implementar os Adaptadores:** Crie as rotas FastAPI em `src/adapters/inbound/` e os repositórios SQLAlchemy em `src/adapters/outbound/`.
+   * **6. Conectar Dependências:** Registre as novas instâncias no Composition Root (`src/infrastructure/di.py`).
+
+3. **Portões Automáticos de Validação Local:**
+   * Antes de submeter commits gerados por IA, rode obrigatoriamente:
+     ```bash
+     cd backend
+     PYTHONPATH=src uv run lint-imports --config pyproject.toml
+     uv run pytest --cov
+     cd ../frontend && npx tsc --noEmit && npm run build
+     ```
+   * A pipeline de **GitHub Actions** (`.github/workflows/ci.yml`) validará automaticamente esses requisitos em cada Pull Request, bloqueando merges que violem os contratos.
 
 ---
 *Dúvidas sobre o fluxo de trabalho devem ser alinhadas com os colegas de equipe no início de cada ciclo.*
